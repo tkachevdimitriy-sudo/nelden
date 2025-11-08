@@ -20,7 +20,7 @@ export const EquipmentCarousel = () => {
           spaceBetween={16}
           slidesPerView={1.1}
           breakpoints={{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 4 } }}
-          autoplay={{ delay: 3000, disableOnInteraction: true }}
+          autoplay={{ delay: 3000, disableOnInteraction: true, pauseOnMouseEnter: true }}
           loop
           pagination={{ clickable: true }}
         >

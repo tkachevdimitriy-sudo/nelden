@@ -9,44 +9,70 @@ import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
 import { Label } from "../components/ui/label";
 import { Button } from "../components/ui/button";
-import { Wrench, Shield, Calculator, Clock } from "lucide-react";
+import { Wrench, Shield, Calculator, Clock, Copy } from "lucide-react";
 import { ADVANTAGES, SERVICES, DELIVERY_ORIGINS, RUSSIA_REGIONS, saveMockLead, mockDeliveryEstimate } from "../mock/mock";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
 import { toast } from "sonner";
 import { DeliveryTimeline } from "../components/interactive/DeliveryTimeline";
+import { ScrollProgress } from "../components/interactive/ScrollProgress";
 
 export default function Landing() {
   const [origin, setOrigin] = React.useState("italy");
   const [region, setRegion] = React.useState("mow");
   const [weight, setWeight] = React.useState(100);
+  const [loadingDelivery, setLoadingDelivery] = React.useState(false);
+  const [loadingService, setLoadingService] = React.useState(false);
+  const [loadingContact, setLoadingContact] = React.useState(false);
   const estimate = React.useMemo(() => mockDeliveryEstimate({ origin, region, weight: Number(weight) || 0 }), [origin, region, weight]);
 
   const submitService = (e) => {
     e.preventDefault();
     const form = Object.fromEntries(new FormData(e.currentTarget));
     if (!form.name || !form.phone) return toast.error("Имя и телефон обязательны");
-    saveMockLead("service_call", form);
-    toast.success("Заявка на сервис принята");
-    e.currentTarget.reset();
+    setLoadingService(true);
+    setTimeout(() => {
+      saveMockLead("service_call", form);
+      setLoadingService(false);
+      toast.success("Заявка на сервис принята");
+      e.currentTarget.reset();
+    }, 600);
   };
 
   const submitDelivery = (e) => {
     e.preventDefault();
-    saveMockLead("delivery_quote", { origin, region, weight });
-    toast.success("Запрос на расчёт доставки сохранён");
+    setLoadingDelivery(true);
+    setTimeout(() => {
+      saveMockLead("delivery_quote", { origin, region, weight });
+      setLoadingDelivery(false);
+      toast.success("Запрос на расчёт доставки сохранён");
+    }, 500);
   };
 
   const submitContact = (e) => {
     e.preventDefault();
     const form = Object.fromEntries(new FormData(e.currentTarget));
     if (!form.name || !form.phone) return toast.error("Имя и телефон обязательны");
-    saveMockLead("contact", form);
-    toast.success("Сообщение отправлено");
-    e.currentTarget.reset();
+    setLoadingContact(true);
+    setTimeout(() => {
+      saveMockLead("contact", form);
+      setLoadingContact(false);
+      toast.success("Сообщение отправлено");
+      e.currentTarget.reset();
+    }, 600);
+  };
+
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success("Скопировано");
+    } catch {
+      toast.error("Не удалось скопировать");
+    }
   };
 
   return (
     <div id="top" className="min-h-screen bg-white text-[#333]">
+      <ScrollProgress />
       <Header />
       <main className="pt-16">
         <Hero />
@@ -59,7 +85,6 @@ export default function Landing() {
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-[#0F2233]/10 text-[#0F2233] grid place-items-center">
-                      {/* using lucide icon names already mapped by titles */}
                       <span className="text-sm">★</span>
                     </div>
                     <CardTitle className="text-base text-[#0F2233]">{a.title}</CardTitle>
@@ -111,7 +136,7 @@ export default function Landing() {
                   <Textarea name="notes" placeholder="Опишите проблему или оборудование" />
                 </div>
                 <div className="flex gap-3">
-                  <Button type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">Отправить заявку</Button>
+                  <Button disabled={loadingService} type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">{loadingService ? "Отправка..." : "Отправить заявку"}</Button>
                   <div className="text-xs text-[#6C757D] flex items-center gap-2"><Shield size={14} /> Данные защищены</div>
                 </div>
               </div>
@@ -175,7 +200,7 @@ export default function Landing() {
                   </div>
                 </div>
                 <div className="mt-4">
-                  <Button type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">Запросить точный расчёт</Button>
+                  <Button disabled={loadingDelivery} type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">{loadingDelivery ? "Расчёт..." : "Запросить точный расчёт"}</Button>
                 </div>
               </form>
             </div>
@@ -222,8 +247,8 @@ export default function Landing() {
             <div>
               <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Контакты</h3>
               <ul className="text-[#333] space-y-2 mb-6">
-                <li>Тел.: +7 (000) 000‑00‑00</li>
-                <li>E‑mail: info@company.ru</li>
+                <li className="flex items-center gap-2">Тел.: +7 (000) 000‑00‑00 <button onClick={() => copyText("+7 (000) 000-00-00")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
+                <li className="flex items-center gap-2">E‑mail: info@company.ru <button onClick={() => copyText("info@company.ru")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
                 <li>Адрес: Москва, РФ</li>
               </ul>
               <div className="rounded-2xl border border-black/10 bg-white h-64 grid place-items-center text-[#6C757D]">
@@ -251,7 +276,7 @@ export default function Landing() {
                 </div>
               </div>
               <div className="mt-4">
-                <Button type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">Отправить</Button>
+                <Button disabled={loadingContact} type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">{loadingContact ? "Отправка..." : "Отправить"}</Button>
               </div>
             </form>
           </div>
