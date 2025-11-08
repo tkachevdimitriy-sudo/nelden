@@ -10,6 +10,7 @@ export const CVIdentify = () => {
     // load model-viewer web component
     const s = document.createElement("script");
     s.src = "https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js";
+    s.type = "module";
     s.async = true;
     document.head.appendChild(s);
     return () => { try { document.head.removeChild(s); } catch { /* noop */ } };
