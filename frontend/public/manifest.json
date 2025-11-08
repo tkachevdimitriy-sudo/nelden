@@ -1,0 +1,13 @@
+{
+  "name": "Официальный представитель — линии розлива и упаковки",
+  "short_name": "BottlingRU",
+  "description": "Современные линии розлива и упаковки. Проектирование, поставка, монтаж и сервис в РФ.",
+  "theme_color": "#0F2233",
+  "background_color": "#F3F5F7",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "32x32 48x48 64x64", "type": "image/x-icon" }
+  ]
+}

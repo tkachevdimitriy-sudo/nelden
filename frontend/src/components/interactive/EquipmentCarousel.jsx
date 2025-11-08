@@ -29,7 +29,11 @@ export const EquipmentCarousel = () => {
             <SwiperSlide key={c.key} style={{ height: "100%" }}>
               <Card className="h-full flex flex-col overflow-hidden group border-black/10 pb-4">
                 <div className="aspect-[4/3] overflow-hidden flex-shrink-0">
-                  <img loading="lazy" src={c.img} alt={c.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <picture>
+                    <source srcSet={`${c.img}`} type="image/webp" />
+                    <source srcSet={c.img} type="image/jpeg" />
+                    <img loading="lazy" decoding="async" src={c.img} alt={c.title} width="600" height="450" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  </picture>
                 </div>
                 <CardHeader className="pb-1 min-h-[60px]">
                   <CardTitle className="text-base text-[#0F2233] leading-snug">{c.title}</CardTitle>
