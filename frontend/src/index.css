@@ -6,39 +6,47 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap');
 
 :root {
-  --navy-blue: #1a365d;
-  --deep-blue: #2d3748;
-  --gold: #d4af37;
-  --light-gray: #f7fafc;
-  --dark-gray: #4a5568;
+  /* Nelden palette */
+  --primary-navy: #1E3A5C;     /* Основной синий */
+  --secondary-blue: #2D4A7A;   /* Вторичный синий */
+  --accent-gold: #C8A951;      /* Золотой акцент */
+  --dark-bg: #0F1A2F;          /* Темный фон */
+  --light-bg: #F8F9FA;         /* Светлый фон */
+  --text-dark: #2D3748;        /* Темный текст */
+  --text-light: #718096;       /* Светлый текст */
 }
 
 body {
   margin: 0;
   font-family: var(--font-body, 'Inter'), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: var(--text-dark);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6, .font-display {
-  font-family: var(--font-heading, 'Playfair Display'), 'Inter', ui-sans-serif, system-ui;
-}
+h1, h2, h3, h4, h5, h6, .font-display { font-family: var(--font-heading, 'Playfair Display'), 'Inter', ui-sans-serif; }
 
 /***** Layout helpers *****/
 .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
 .section { padding: 6rem 0; }
 .section-large { padding: 8rem 0; }
 
-/***** Hero premium typography *****/
-.hero-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(28px, 5vw, 56px); line-height: 1.1; }
-.hero-subtitle { color: #0F2233cc; }
+/***** Hero (Nelden style) *****/
+.hero-nelden { background: var(--dark-bg); color: #fff; min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+.hero-nelden .hero-video video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); min-width: 100%; min-height: 100%; width: auto; height: auto; z-index: 1; }
+.hero-nelden .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(15,26,47,0.9) 0%, rgba(30,58,92,0.7) 100%); z-index: 2; }
+.hero-content { position: relative; z-index: 3; text-align: center; max-width: 800px; margin: 0 auto; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(36px, 6vw, 64px); font-weight: 700; line-height: 1.1; margin-bottom: 1rem; }
+.hero-subtitle { color: #ffffffcc; }
+.title-line.accent { color: var(--accent-gold); }
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
-/***** Nav micro-animations *****/
-.premium-nav .nav-link { position: relative; transition: color .3s ease; }
-.premium-nav .nav-link::after { content: ""; position: absolute; left: 0; bottom: -5px; width: 0; height: 2px; background: var(--gold); transition: width .3s ease; }
+/***** Navigation (dark premium) *****/
+.premium-nav .nav-link { position: relative; transition: color 0.3s ease; }
+.premium-nav .nav-link::after { content: ""; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--accent-gold); transition: width 0.3s ease; }
 .premium-nav .nav-link:hover::after { width: 100%; }
 
-/***** Services grid equal height *****/
+/***** Services equal height *****/
 .services-grid { align-items: stretch; }
 .service-card { height: 100%; display: flex; flex-direction: column; }
 .service-icon { width: 64px; height: 64px; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; background: #f7fafc; border-radius: 12px; }
@@ -46,7 +54,6 @@ h1, h2, h3, h4, h5, h6, .font-display {
 /***** Header contacts alignment *****/
 .header-contacts { display: flex; align-items: center; gap: 2rem; }
 .contact-item { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
-.contact-cta button { transform: translateY(0); }
 
 /***** Cards hover *****/
 .equip-card { transition: transform .3s ease, box-shadow .3s ease; }

@@ -6,19 +6,12 @@ import { EQUIPMENT_CATEGORIES } from "../../mock/mock";
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const nav = [
     { href: "#service", label: "Сервис" },
     { href: "#delivery", label: "Доставка" },
     { href: "#about", label: "О компании" },
     { href: "#contacts", label: "Контакты" },
   ];
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50`}>
@@ -27,20 +20,20 @@ export const Header = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
           <a href="#top" className="flex items-center gap-3 whitespace-nowrap leading-none">
             <img src="https://www.neldenindustry.it/wp-content/uploads/2024/10/logo-Nelden_naming_colore-120x16.png" alt="Nelden Industry" className="h-4 w-auto object-contain" />
-            <span className="hidden sm:inline text-xs text-[#1a365d]">Официальный представитель в России</span>
+            <span className="hidden sm:inline text-xs" style={{ color: "var(--primary-navy)" }}>Официальный представитель в России</span>
           </a>
           <div className="hidden md:flex items-center gap-8 header-contacts">
-            <div className="contact-item"><span className="text-xs text-[#6C757D]">Москва:</span><a href="tel:+74951234567" className="text-sm text-[#1a365d] inline-flex items-center gap-2 leading-none"><Phone size={16} /> +7 (495) 123‑45‑67</a></div>
-            <div className="contact-item"><span className="text-xs text-[#6C757D]">Бесплатный:</span><a href="tel:+88001234567" className="text-sm text-[#1a365d] inline-flex items-center gap-2 leading-none"><Phone size={16} /> 8 (800) 123‑45‑67</a></div>
-            <a href="#contacts" className="contact-cta"><Button className="bg-[#1a365d] hover:bg-[#143056] text-white h-8 px-3 leading-none">Заказать звонок</Button></a>
+            <div className="contact-item"><span className="text-xs text-[#6C757D]">Москва:</span><a href="tel:+74951234567" className="text-sm inline-flex items-center gap-2 leading-none" style={{ color: "var(--primary-navy)" }}><Phone size={16} /> +7 (495) 123‑45‑67</a></div>
+            <div className="contact-item"><span className="text-xs text-[#6C757D]">Бесплатный:</span><a href="tel:+88001234567" className="text-sm inline-flex items-center gap-2 leading-none" style={{ color: "var(--primary-navy)" }}><Phone size={16} /> 8 (800) 123‑45‑67</a></div>
+            <a href="#contacts" className="contact-cta"><Button className="h-8 px-3 leading-none text-white" style={{ backgroundColor: "var(--primary-navy)" }}>Заказать звонок</Button></a>
           </div>
-          <div className="md:hidden flex items-center gap-3"><a href="tel:+74951234567" className="text-[#1a365d]" aria-label="Позвонить"><Phone size={18} /></a><button onClick={() => setOpen((v) => !v)} aria-label="Меню"><Menu /></button></div>
+          <div className="md:hidden flex items-center gap-3"><a href="tel:+74951234567" className="text-[#1E3A5C]" aria-label="Позвонить"><Phone size={18} /></a><button onClick={() => setOpen((v) => !v)} aria-label="Меню"><Menu /></button></div>
         </div>
       </div>
 
       {/* Main nav bar - dark premium */}
-      <div className="border-b border-black/10" style={{ background: "#1a365d", color: "#ffffff" }}>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between premium-nav">
+      <div className="border-b border-black/10 premium-nav" style={{ background: "var(--primary-navy)", color: "#ffffff" }}>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
           <div className="hidden md:block" />
           <nav className="hidden md:flex items-center gap-6">
             <DropdownMenu>
@@ -68,9 +61,9 @@ export const Header = () => {
       {open && (
         <div className="md:hidden border-t border-black/10" style={{ background: "rgba(255,255,255,0.95)", backdropFilter: "blur(10px)" }}>
           <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-3">
-            <div className="flex items-center justify-between"><span className="text-sm text-[#333]">Оборудование</span><a href="#equipment" className="text-sm text-[#1a365d] underline">Смотреть</a></div>
+            <div className="flex items-center justify-between"><span className="text-sm text-[#333]">Оборудование</span><a href="#equipment" className="text-sm" style={{ color: "var(--primary-navy)" }}>Смотреть</a></div>
             {nav.map((n) => (<a key={n.href} href={n.href} onClick={() => setOpen(false)} className="text-sm text-[#333] leading-none">{n.label}</a>))}
-            <a href="#contacts"><Button className="w-full bg-[#1a365d] hover:bg-[#143056] text-white h-9 leading-none">Заказать звонок</Button></a>
+            <a href="#contacts"><Button className="w-full text-white h-9 leading-none" style={{ backgroundColor: "var(--primary-navy)" }}>Заказать звонок</Button></a>
           </div>
         </div>
       )}

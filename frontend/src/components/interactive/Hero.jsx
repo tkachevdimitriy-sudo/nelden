@@ -1,35 +1,30 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
 
 export const Hero = () => {
   return (
-    <section className="relative overflow-hidden">
-      {/* Photo background */}
-      <div className="absolute inset-0 -z-10">
-        <img
-          src="https://images.unsplash.com/photo-1581094794329-cd6d23d67c76?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
-          alt="Промышленное оборудование"
-          className="w-full h-full object-cover"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/70 to-[#F3F5F7]" />
+    <section className="hero-nelden">
+      <div className="hero-background">
+        <div className="hero-video">
+          <video autoPlay muted loop playsInline>
+            <source src="https://cdn.pixabay.com/video/2023/03/23/160254_1.mp4" type="video/mp4" />
+          </video>
+          <div className="hero-overlay" />
+        </div>
       </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24">
-        <div className="max-w-3xl mx-auto text-center hero-content">
-          <h1 className="hero-title text-[#1a365d]">
-            Официальный представитель итальянского промышленного оборудования
+      <div className="container">
+        <div className="hero-content">
+          <h1 className="hero-title">
+            <span className="title-line">Italian Industrial</span>
+            <span className="title-line accent">Excellence</span>
           </h1>
-          <p className="mt-3 text-base md:text-lg text-[#333]">
-            Поставка, сервис и обслуживание оборудования от ведущих производителей Италии. Полный цикл: доставка, пусконаладка, запчасти и поддержка.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-4 justify-center hero-actions">
-            <a href="#equipment" className="inline-flex items-center h-11 px-5 rounded-lg bg-[#1a365d] text-white hover:bg-[#143056] transition-colors">
-              Каталог оборудования <ArrowRight size={16} className="ml-2" />
+          <p className="hero-subtitle">Official representative of leading Italian equipment manufacturers in Russia</p>
+          <div className="hero-actions">
+            <a href="#equipment" className="inline-flex items-center h-11 px-5 rounded-lg text-white" style={{ backgroundColor: "var(--primary-navy)" }}>
+              <span>Explore Equipment</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="ml-2"><path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" strokeWidth="2"/></svg>
             </a>
-            <a href="#contacts" className="inline-flex items-center h-11 px-5 rounded-lg border border-[#1a365d]/20 text-[#1a365d] bg-white/70 backdrop-blur-xl hover:bg-white/90 transition-colors">
-              Техническая консультация
+            <a href="#contacts" className="inline-flex items-center h-11 px-5 rounded-lg border" style={{ borderColor: "#ffffff80", color: "#ffffff" }}>
+              Contact Us
             </a>
           </div>
         </div>
