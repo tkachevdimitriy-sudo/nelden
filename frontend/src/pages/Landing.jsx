@@ -149,6 +149,8 @@ export default function Landing() {
           </div>
         </section>
 
+        <CVIdentify />
+
         {/* Доставка */}
         <section id="delivery" className="py-16 bg-[#F3F5F7]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
