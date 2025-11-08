@@ -80,7 +80,7 @@ function Equipment() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between mb-8">
           <h2 className="text-2xl md:text-3xl font-bold text-[#0F2233]">Основные категории оборудования</h2>
-          <a href="#contacts" className="text-[#C8102E] text-sm hover:underline">Запросить цену и сроки</a>
+          <a href="#contacts" className="text-[#0F2233] text-sm hover:underline">Запросить цену и сроки</a>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {EQUIPMENT_CATEGORIES.map((c) => (
@@ -94,7 +94,7 @@ function Equipment() {
               <CardContent>
                 <p className="text-sm text-[#333] leading-6 mb-3">{c.desc}</p>
                 <a href="#contacts">
-                  <Button variant="outline" className="border-[#C8102E] text-[#C8102E] hover:bg-[#C8102E] hover:text-white">
+                  <Button variant="outline" className="border-[#C8102E] text-[#0F2233] hover:bg-[#C8102E] hover:text-white">
                     Запросить предложение
                   </Button>
                 </a>
