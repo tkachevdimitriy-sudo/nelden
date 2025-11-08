@@ -16,15 +16,15 @@ export const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/70 to-[#F3F5F7]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-        <div className="max-w-3xl">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24">
+        <div className="max-w-3xl mx-auto text-center hero-content">
           <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight text-[#0F2233]">
             Официальный представитель итальянского промышленного оборудования
           </h1>
-          <p className="mt-3 text-base md:text-lg text-[#333] max-w-2xl">
+          <p className="mt-3 text-base md:text-lg text-[#333]">
             Поставка, сервис и обслуживание оборудования от ведущих производителей Италии. Полный цикл: доставка, пусконаладка, запчасти и поддержка.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3 items-center">
+          <div className="mt-6 flex flex-wrap gap-4 justify-center hero-actions">
             <a href="#equipment" className="inline-flex items-center h-11 px-5 rounded-lg bg-[#0F2233] text-white hover:bg-[#12324E] transition-colors">
               Каталог оборудования <ArrowRight size={16} className="ml-2" />
             </a>
