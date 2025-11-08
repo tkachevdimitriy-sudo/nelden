@@ -20,11 +20,11 @@ import { EquipmentRecommender } from "../components/interactive/EquipmentRecomme
 import { CVIdentify } from "../components/interactive/CVIdentify";
 import { TestimonialsStrip } from "../components/interactive/TestimonialsStrip";
 import { PremiumBadges } from "../components/interactive/PremiumBadges";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "../components/ui/breadcrumb";
 import { BusinessValue } from "../components/interactive/BusinessValue";
 import { ProcessFlow } from "../components/interactive/ProcessFlow";
-import { EquipmentBackdrop } from "../components/interactive/EquipmentBackdrop";
-import { TrustBadges } from "../components/interactive/TrustBadges";
+import { EquipmentBusiness } from "../components/interactive/EquipmentBusiness";
+import { ServicesTabs } from "../components/interactive/ServicesTabs";
+import { GlobalPresence } from "../components/interactive/GlobalPresence";
 
 function formatPhone(val) {
   const digits = (val || "").replace(/\D/g, "").slice(0, 11);
@@ -38,13 +38,10 @@ export default function Landing() {
   const [country, setCountry] = React.useState("italy");
   const [weight, setWeight] = React.useState(100);
   const [loadingDelivery, setLoadingDelivery] = React.useState(false);
-  const [loadingService, setLoadingService] = React.useState(false);
-  const [loadingContact, setLoadingContact] = React.useState(false);
 
   const mappedOrigin = React.useMemo(() => { if (country === 'germany') return 'eu'; if (country === 'china') return 'asia'; return 'italy'; }, [country]);
   const estimate = React.useMemo(() => mockDeliveryEstimate({ origin: mappedOrigin, region, weight: Number(weight) || 0 }), [mappedOrigin, region, weight]);
 
-  const submitService = (e) => { e.preventDefault(); const form = Object.fromEntries(new FormData(e.currentTarget)); if (!form.name || !form.phone) return toast.error("Имя и телефон обязательны"); setLoadingService(true); setTimeout(() => { saveMockLead("service_call", form); setLoadingService(false); toast.success("Заявка на сервис принята"); e.currentTarget.reset(); }, 600); };
   const submitDelivery = (e) => { e.preventDefault(); setLoadingDelivery(true); setTimeout(() => { saveMockLead("delivery_quote", { origin: mappedOrigin, region, weight }); setLoadingDelivery(false); toast.success("Запрос на расчёт доставки сохранён"); }, 500); };
   const copyText = async (text) => { try { await navigator.clipboard.writeText(text); toast.success("Скопировано"); } catch { toast.error("Не удалось скопировать"); } };
 
@@ -54,7 +51,9 @@ export default function Landing() {
       <Header />
       <main className="pt-16">
         <Hero />
-        <TrustBadges />
+        <EquipmentBusiness />
+        <ServicesTabs />
+        <GlobalPresence />
 
         <section className="py-14 bg-white" id="advantages">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
@@ -65,9 +64,7 @@ export default function Landing() {
         </section>
 
         <PremiumBadges />
-        <BusinessValue />
         <ProcessFlow />
-
         <EquipmentCarousel />
         <TestimonialsStrip />
         <EquipmentRecommender />
