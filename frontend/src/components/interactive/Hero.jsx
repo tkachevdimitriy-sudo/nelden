@@ -1,9 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Button } from "../../components/ui/button";
-import { Input } from "../../components/ui/input";
-import { Label } from "../../components/ui/label";
-import { toast } from "sonner";
-import { saveMockLead } from "../../mock/mock";
 import { ArrowDown, PlayCircle } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,7 +11,6 @@ if (typeof window !== "undefined" && gsap && !gsap.core.globals().ScrollTrigger)
 export const Hero = () => {
   const videoRef = useRef(null);
   const sectionRef = useRef(null);
-  const [form, setForm] = useState({ name: "", email: "", phone: "" });
   const [hovering, setHovering] = useState(false);
 
   useEffect(() => {
@@ -26,14 +21,6 @@ export const Hero = () => {
     }, sectionRef);
     return () => ctx.revert();
   }, []);
-
-  const onSubmit = (e) => {
-    e.preventDefault();
-    if (!form.name || !form.phone) return toast.error("Укажите имя и телефон");
-    saveMockLead("consult", form);
-    toast.success("Заявка отправлена — мы свяжемся с вами");
-    setForm({ name: "", email: "", phone: "" });
-  };
 
   const onMouseMoveCTA = (e) => {
     const btn = e.currentTarget; const rect = btn.getBoundingClientRect();
@@ -77,13 +64,10 @@ export const Hero = () => {
             ))}
           </div>
         </div>
-        <form onSubmit={onSubmit} className="bg-white/70 backdrop-blur-xl rounded-2xl border border-black/10 p-5 grid grid-cols-1 gap-4 shadow-sm">
-          <div className="relative group"><Input placeholder=" " value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="peer" /><Label className="absolute left-3 top-2 text-[#6C757D] transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-sm peer-focus:-top-3 peer-focus:text-xs bg-white/70 px-1 rounded">Имя</Label></div>
-          <div className="relative group"><Input placeholder=" " value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="peer" /><Label className="absolute left-3 top-2 text-[#6C757D] transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-sm peer-focus:-top-3 peer-focus:text-xs bg-white/70 px-1 rounded">Телефон</Label></div>
-          <div className="relative group"><Input type="email" placeholder=" " value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="peer" /><Label className="absolute left-3 top-2 text-[#6C757D] transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-sm peer-focus:-top-3 peer-focus:text-xs bg-white/70 px-1 rounded">E‑mail</Label></div>
-          <Button type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">Отправить</Button>
-          <div className="text-xs text-[#6C757D]">Отправляя форму, вы соглашаетесь с политикой обработки персональных данных</div>
-        </form>
+        {/* Right visual panel instead of form */}
+        <div className="rounded-2xl border border-black/10 bg-white/50 backdrop-blur-xl overflow-hidden shadow-sm">
+          <img src="https://www.neldenindustry.it/wp-content/uploads/2024/10/imbottigliatrice-riempitrice-lattine.jpg" alt="Индустриальная линия" className="w-full h-full object-cover" />
+        </div>
       </div>
 
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 text-[#0F2233]/70"><ArrowDown size={16} /><span className="text-xs">Прокрутите вниз</span></div>
