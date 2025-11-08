@@ -118,7 +118,7 @@ function Service() {
   };
   return (
     <section className="relative py-16" id="service">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white to-[#F8F9FA]" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white to-[#F3F5F7]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-start">
         <div className="bg-white/60 backdrop-blur-xl border border-black/5 rounded-2xl p-6">
           <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Сервисное обслуживание</h3>
