@@ -28,7 +28,7 @@ export const EquipmentCarousel = () => {
           {EQUIPMENT_CATEGORIES.map((c) => (
             <SwiperSlide key={c.key} style={{ height: "100%" }}>
               <Card className="h-full flex flex-col overflow-hidden group border-black/10">
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="aspect-[4/3] overflow-hidden flex-shrink-0">
                   <img loading="lazy" src={c.img} alt={c.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <CardHeader className="pb-1 min-h-[56px]">
