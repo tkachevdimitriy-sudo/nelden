@@ -1,6 +1,6 @@
 import React from "react";
 
-// Simple full-width marquee stripe (as earlier), taller by ~1cm (~38px)
+// Static full-width trust bar (no animation)
 const logos = [
   "https://www.neldenindustry.it/wp-content/uploads/2024/10/coca-cola.jpg",
   "https://www.neldenindustry.it/wp-content/uploads/2024/10/lurisia.jpg",
@@ -13,17 +13,18 @@ const logos = [
 export const TestimonialsStrip = () => {
   return (
     <section className="py-0" aria-label="Нам доверяют">
-      <div className="w-full overflow-hidden border-y border-black/10 bg-white">
-        <div className="flex items-center gap-16 h-[78px] animate-[scrolllogos_28s_linear_infinite] hover:[animation-play-state:paused]">
-          {[...logos, ...logos].map((src, i) => (
-            <picture key={i}>
-              <source srcSet={src} type="image/webp" />
-              <img src={src} alt="Логотип клиента" loading="lazy" decoding="async" className="h-[60px] w-auto object-contain opacity-90" />
-            </picture>
-          ))}
+      <div className="w-full border-y border-black/10 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-center md:justify-between gap-8 py-4">
+            {logos.map((src, i) => (
+              <picture key={i}>
+                <source srcSet={src} type="image/webp" />
+                <img src={src} alt="Логотип клиента" loading="lazy" decoding="async" className="h-[48px] md:h-[56px] w-auto object-contain opacity-90" />
+              </picture>
+            ))}
+          </div>
         </div>
       </div>
-      <style>{`@keyframes scrolllogos{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}`}</style>
     </section>
   );
 };

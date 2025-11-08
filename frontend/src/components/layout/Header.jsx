@@ -26,10 +26,14 @@ export const Header = () => {
       style={{ background: scrolled ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.4)", backdropFilter: "blur(10px)" }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="#top" className="font-semibold tracking-tight text-[#0F2233] text-lg">Официальный представитель</a>
+        <a href="#top" className="font-semibold tracking-tight text-[#0F2233] text-lg whitespace-nowrap leading-none">
+          Официальный представитель
+        </a>
         <nav className="hidden md:flex items-center gap-6">
           <DropdownMenu>
-            <DropdownMenuTrigger className="text-sm text-[#333] hover:text-[#0F2233] inline-flex items-center gap-1">Оборудование <ChevronDown size={14} /></DropdownMenuTrigger>
+            <DropdownMenuTrigger className="text-sm text-[#333] hover:text-[#0F2233] inline-flex items-center gap-1 h-8 leading-none">
+              Оборудование <ChevronDown size={14} />
+            </DropdownMenuTrigger>
             <DropdownMenuContent>
               {EQUIPMENT_CATEGORIES.map((c) => (
                 <DropdownMenuItem key={c.key} asChild>
@@ -39,15 +43,21 @@ export const Header = () => {
             </DropdownMenuContent>
           </DropdownMenu>
           {nav.map((n) => (
-            <a key={n.href} href={n.href} className="text-sm text-[#333] hover:text-[#0F2233] transition-colors">
+            <a key={n.href} href={n.href} className="text-sm text-[#333] hover:text-[#0F2233] transition-colors leading-none">
               {n.label}
             </a>
           ))}
         </nav>
-        <div className="hidden md:flex items-center gap-4">
-          <a href="tel:+74951234567" className="text-[#0F2233] text-sm inline-flex items-center gap-2"><Phone size={16} /> +7 (495) 123‑45‑67</a>
-          <a href="mailto:info@italmach.ru" className="text-[#0F2233] text-sm inline-flex items-center gap-2"><Mail size={16} /> info@italmach.ru</a>
-          <a href="#contacts"><Button className="bg-[#0F2233] hover:bg-[#12324E] text-white">Получить консультацию</Button></a>
+        <div className="hidden md:flex items-center gap-5">
+          <a href="tel:+74951234567" className="inline-flex items-center gap-2 text-sm text-[#0F2233] whitespace-nowrap leading-none">
+            <Phone size={16} /> +7 (495) 123‑45‑67
+          </a>
+          <a href="mailto:info@italmach.ru" className="hidden lg:inline-flex items-center gap-2 text-sm text-[#0F2233] whitespace-nowrap leading-none">
+            <Mail size={16} /> info@italmach.ru
+          </a>
+          <a href="#contacts" className="shrink-0">
+            <Button className="bg-[#0F2233] hover:bg-[#12324E] text-white h-9 px-4 leading-none">Получить консультацию</Button>
+          </a>
         </div>
         <div className="md:hidden flex items-center gap-3">
           <a href="tel:+74951234567" className="text-[#0F2233]" aria-label="Позвонить"><Phone size={18} /></a>
@@ -62,11 +72,11 @@ export const Header = () => {
               <a href="#equipment" className="text-sm text-[#0F2233] underline">Смотреть</a>
             </div>
             {nav.map((n) => (
-              <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="text-sm text-[#333]">{n.label}</a>
+              <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="text-sm text-[#333] leading-none">{n.label}</a>
             ))}
-            <a href="tel:+74951234567" className="text-[#0F2233] inline-flex items-center gap-2"><Phone size={16} /> +7 (495) 123‑45‑67</a>
-            <a href="mailto:info@italmach.ru" className="text-[#0F2233] inline-flex items-center gap-2"><Mail size={16} /> info@italmach.ru</a>
-            <a href="#contacts" onClick={() => setOpen(false)}><Button className="w-full bg-[#0F2233] hover:bg-[#12324E] text-white">Получить консультацию</Button></a>
+            <a href="tel:+74951234567" className="text-[#0F2233] inline-flex items-center gap-2 leading-none"><Phone size={16} /> +7 (495) 123‑45‑67</a>
+            <a href="mailto:info@italmach.ru" className="text-[#0F2233] inline-flex items-center gap-2 leading-none"><Mail size={16} /> info@italmach.ru</a>
+            <a href="#contacts" onClick={() => setOpen(false)}><Button className="w-full bg-[#0F2233] hover:bg-[#12324E] text-white h-9 leading-none">Получить консультацию</Button></a>
           </div>
         </div>
       )}
