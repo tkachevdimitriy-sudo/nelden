@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Button } from "../../components/ui/button";
+import React, { useEffect, useRef } from "react";
 import { ArrowDown } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -33,15 +32,15 @@ export const Hero = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <div className="max-w-3xl">
-          <h1 id="heroTitle" className="font-display font-extrabold leading-tight text-[#0F2233]" style={{ fontSize: "clamp(36px, 6vw, 64px)" }}>
-            Линии розлива и моноблоки для напиточной индустрии
+          <h1 id="heroTitle" className="font-display font-extrabold leading-tight text-[#0F2233]" style={{ fontSize: "clamp(36px, 6vw, 60px)" }}>
+            Линии розлива и машины
           </h1>
-          <p id="heroSub" className="mt-3 text-xl text-[#0F2233] opacity-80">
-            Производство, монтаж и постпродажный сервис. Made in Italy.
+          <p id="heroSub" className="mt-3 text-lg md:text-xl text-[#0F2233]/80">
+            Производство, монтаж и постпродажный сервис. Сделано в Италии.
           </p>
           <div className="mt-6 flex flex-wrap gap-3 items-center">
-            <a href="#equipment" className="inline-flex items-center h-12 px-6 rounded-lg bg-[#0F2233] text-white hover:bg-[#12324E] transition-colors">Каталог оборудования</a>
-            <a href="#about" className="inline-flex items-center h-12 px-6 rounded-lg border border-[#0F2233]/20 text-[#0F2233] bg-white/70 backdrop-blur-xl hover:bg-white/90 transition-colors">О компании</a>
+            <a href="#equipment" className="inline-flex items-center h-11 px-5 rounded-lg bg-[#0F2233] text-white hover:bg-[#12324E] transition-colors">Каталог оборудования</a>
+            <a href="#about" className="inline-flex items-center h-11 px-5 rounded-lg border border-[#0F2233]/20 text-[#0F2233] bg-white/70 backdrop-blur-xl hover:bg-white/90 transition-colors">О компании</a>
           </div>
         </div>
       </div>
