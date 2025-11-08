@@ -54,7 +54,6 @@ export default function Landing() {
 
   const submitService = (e) => { e.preventDefault(); const form = Object.fromEntries(new FormData(e.currentTarget)); if (!form.name || !form.phone) return toast.error("Имя и телефон обязательны"); setLoadingService(true); setTimeout(() => { saveMockLead("service_call", form); setLoadingService(false); toast.success("Заявка на сервис принята"); e.currentTarget.reset(); }, 600); };
   const submitDelivery = (e) => { e.preventDefault(); setLoadingDelivery(true); setTimeout(() => { saveMockLead("delivery_quote", { origin, region, weight }); setLoadingDelivery(false); toast.success("Запрос на расчёт доставки сохранён"); }, 500); };
-  const submitContact = (e) => { e.preventDefault(); const form = Object.fromEntries(new FormData(e.currentTarget)); if (!form.name || !form.phone) return toast.error("Имя и телефон обязательны"); setLoadingContact(true); setTimeout(() => { saveMockLead("contact", form); setLoadingContact(false); toast.success("Сообщение отправлено"); e.currentTarget.reset(); }, 600); };
   const copyText = async (text) => { try { await navigator.clipboard.writeText(text); toast.success("Скопировано"); } catch { toast.error("Не удалось скопировать"); } };
 
   const map = { "": "Главная", equipment: "Оборудование", service: "Сервис", delivery: "Доставка", about: "О компании", contacts: "Контакты" };
@@ -103,10 +102,67 @@ export default function Landing() {
         <TestimonialsStrip />
         <EquipmentRecommender />
 
-        {/* other sections retained below (service, delivery, about, contacts) ... */}
+        {/* Сервис */}
+        <section className="relative py-16" id="service">
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white to-[#F3F5F7]" />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-start">
+            <div className="bg-white/60 backdrop-blur-xl border border-black/10 rounded-2xl p-6">
+              <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Сервисное обслуживание</h3>
+              <p className="text-[#333] mb-6 leading-7">Сертифицированные специалисты в РФ. Гарантия и постгарантийная поддержка, оригинальные запчасти на складе.</p>
+              <Accordion type="single" collapsible className="w-full">
+                {SERVICES.map((s, idx) => (<AccordionItem key={idx} value={`item-${idx}`}><AccordionTrigger className="text-left text-[#0F2233]">{s.title}</AccordionTrigger><AccordionContent className="text-sm text-[#333] leading-6">{s.content}</AccordionContent></AccordionItem>))}
+              </Accordion>
+            </div>
+            {/* Сохраняем сервисную форму */}
+            <form onSubmit={submitService} className="bg-white/70 backdrop-blur-xl border border-black/10 rounded-2xl p-6 shadow-sm">
+              <div className="flex items-center gap-2 mb-4 text-[#0F2233]"><Wrench size={18} /><h4 className="font-semibold">Онлайн‑заявка на выезд инженера</h4></div>
+              <div className="grid grid-cols-1 gap-4">
+                <div><Label className="text-xs text-[#6C757D]">Имя</Label><Input name="name" placeholder="Ваше имя" required /></div>
+                <div><Label className="text-xs text-[#6C757D]">Телефон</Label><Input name="phone" placeholder="+7 900 000-00-00" onChange={(e) => (e.currentTarget.value = formatPhone(e.currentTarget.value))} required /></div>
+                <div><Label className="text-xs text-[#6C757D]">Комментарий</Label><Textarea name="notes" placeholder="Опишите проблему или оборудование" /></div>
+                <div className="flex gap-3"><Button disabled={loadingService} type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">{loadingService ? "Отправка..." : "Отправить заявку"}</Button><div className="text-xs text-[#6C757D] flex items-center gap-2"><Shield size={14} /> Данные защищены</div></div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        {/* Контакты без формы: только данные + фото/фон */}
+        <section id="contacts" className="py-16 bg-[#F3F5F7]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-stretch">
+            <div>
+              <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Контакты</h3>
+              <ul className="text-[#333] space-y-2 mb-6">
+                <li className="flex items-center gap-2">Тел.: +7 (000) 000‑00‑00 <button onClick={() => copyText("+7 (000) 000-00-00")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
+                <li className="flex items-center gap-2">E‑mail: info@company.ru <button onClick={() => copyText("info@company.ru")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
+                <li>Адрес: Москва, РФ</li>
+              </ul>
+              <div className="rounded-2xl border border-black/10 bg-white h-64 grid place-items-center text-[#6C757D]">Карта будет добавлена после выбора платформы (Яндекс/2ГИС)</div>
+            </div>
+            <div className="rounded-2xl overflow-hidden border border-black/10 bg-white/60 backdrop-blur-xl">
+              <img src="https://www.neldenindustry.it/wp-content/uploads/2024/10/imbottigliatrice-riempitrice-lattine.jpg" alt="Производственная линия" className="w-full h-full object-cover" />
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
       <AIChatAssistant />
+
+      {stickyCTA && (
+        <div className="fixed bottom-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-t border-black/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+            <div className="text-sm text-[#0F2233] font-medium">Нужна консультация по подбору линии? Ответим за 15 минут.</div>
+            <a href="#contacts"><Button className="bg-[#0F2233] hover:bg-[#12324E]">Оставить заявку</Button></a>
+          </div>
+        </div>
+      )}
+
+      <Dialog open={exitOpen} onOpenChange={setExitOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader><DialogTitle>Уйдёте без расчёта?</DialogTitle></DialogHeader>
+          <p className="text-sm text-[#6C757D]">Мы бесплатно подготовим ориентировочную конфигурацию и сроки поставки под вашу задачу.</p>
+          <div className="mt-3"><a href="#contacts" onClick={() => setExitOpen(false)}><Button className="bg-[#0F2233] hover:bg-[#12324E] w-full">Получить предложение</Button></a></div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
