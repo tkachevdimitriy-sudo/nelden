@@ -10,7 +10,7 @@ import { Textarea } from "../components/ui/textarea";
 import { Label } from "../components/ui/label";
 import { Button } from "../components/ui/button";
 import { Wrench, Shield, Calculator, Clock, Copy } from "lucide-react";
-import { ADVANTAGES, SERVICES, DELIVERY_ORIGINS, RUSSIA_REGIONS, saveMockLead, mockDeliveryEstimate } from "../mock/mock";
+import { ADVANTAGES, SERVICES, RUSSIA_REGIONS, saveMockLead, mockDeliveryEstimate } from "../mock/mock";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
 import { toast } from "sonner";
 import { DeliveryTimeline } from "../components/interactive/DeliveryTimeline";
@@ -25,6 +25,7 @@ import { ProcessFlow } from "../components/interactive/ProcessFlow";
 import { EquipmentBusiness } from "../components/interactive/EquipmentBusiness";
 import { ServicesTabs } from "../components/interactive/ServicesTabs";
 import { GlobalPresence } from "../components/interactive/GlobalPresence";
+import { WhyUs } from "../components/interactive/WhyUs";
 
 function formatPhone(val) {
   const digits = (val || "").replace(/\D/g, "").slice(0, 11);
@@ -32,8 +33,30 @@ function formatPhone(val) {
   return `+${parts[0]} ${parts[1]} ${parts[2]}-${parts[3]}-${parts[4]}`.replace(/[- ]+$/g, "");
 }
 
+// Quick sidebar form inside this file to avoid extra files
+function QuickSidebarForm() {
+  const [name, setName] = React.useState("");
+  const [phone, setPhone] = React.useState("");
+  const submit = (e) => {
+    e.preventDefault();
+    if (!name || !phone) return toast.error("Укажите имя и телефон");
+    saveMockLead("quick", { name, phone });
+    toast.success("Перезвоним в течение 5 минут");
+    setName(""); setPhone("");
+  };
+  return (
+    <div className="fixed bottom-6 right-6 z-50 hidden lg:block">
+      <form onSubmit={submit} className="w-72 rounded-2xl border border-black/10 bg-white/80 backdrop-blur-xl shadow p-4">
+        <div className="font-semibold text-[#0F2233] mb-2">Срочная консультация</div>
+        <input className="w-full h-10 rounded-md border border-black/10 px-3 mb-2 outline-none" placeholder="Ваше имя" value={name} onChange={(e)=>setName(e.target.value)} />
+        <input className="w-full h-10 rounded-md border border-black/10 px-3 mb-2 outline-none" placeholder="Телефон" value={phone} onChange={(e)=>setPhone(formatPhone(e.target.value))} />
+        <button type="submit" className="w-full h-10 rounded-md bg-[#0F2233] text-white hover:bg-[#12324E]">Перезвонить за 5 минут</button>
+      </form>
+    </div>
+  );
+}
+
 export default function Landing() {
-  const [origin, setOrigin] = React.useState("italy");
   const [region, setRegion] = React.useState("mow");
   const [country, setCountry] = React.useState("italy");
   const [weight, setWeight] = React.useState(100);
@@ -52,6 +75,7 @@ export default function Landing() {
       <main className="pt-16">
         <Hero />
         <EquipmentBusiness />
+        <WhyUs />
         <ServicesTabs />
         <GlobalPresence />
 
@@ -125,8 +149,8 @@ export default function Landing() {
             <div>
               <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Контакты</h3>
               <ul className="text-[#333] space-y-2 mb-6">
-                <li className="flex items-center gap-2">Тел.: +7 (800) 555‑35‑35 <button onClick={() => copyText("+78005553535")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
-                <li className="flex items-center gap-2">E‑mail: info@company.ru <button onClick={() => copyText("info@company.ru")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
+                <li className="flex items-center gap-2">Тел.: +7 (495) 123‑45‑67 <button onClick={() => copyText("+74951234567")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
+                <li className="flex items-center gap-2">E‑mail: info@italmach.ru <button onClick={() => copyText("info@italmach.ru")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
                 <li>Адрес: Москва, РФ</li>
               </ul>
               <div className="rounded-2xl border border-black/10 bg-white h-64 grid place-items-center text-[#6C757D]">Карта будет добавлена после выбора платформы (Яндекс/2ГИС)</div>
@@ -139,6 +163,7 @@ export default function Landing() {
       </main>
       <Footer />
       <AIChatAssistant />
+      <QuickSidebarForm />
     </div>
   );
 }

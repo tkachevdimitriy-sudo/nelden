@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, BadgeCheck, ShieldCheck, Rocket } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -41,6 +41,12 @@ export const Hero = () => {
           <div className="mt-6 flex flex-wrap gap-3 items-center">
             <a href="#equipment" className="inline-flex items-center h-11 px-5 rounded-lg bg-[#0F2233] text-white hover:bg-[#12324E] transition-colors">Каталог оборудования</a>
             <a href="#about" className="inline-flex items-center h-11 px-5 rounded-lg border border-[#0F2233]/20 text-[#0F2233] bg-white/70 backdrop-blur-xl hover:bg-white/90 transition-colors">О компании</a>
+          </div>
+          {/* Social proof in hero */}
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="rounded-lg border border-black/10 bg-white/70 backdrop-blur-xl text-[#0F2233] text-sm px-3 py-2 inline-flex items-center gap-2"><BadgeCheck size={16} /> Официальный представитель</div>
+            <div className="rounded-lg border border-black/10 bg-white/70 backdrop-blur-xl text-[#0F2233] text-sm px-3 py-2 inline-flex items-center gap-2"><ShieldCheck size={16} /> Гарантия 24 месяца</div>
+            <div className="rounded-lg border border-black/10 bg-white/70 backdrop-blur-xl text-[#0F2233] text-sm px-3 py-2 inline-flex items-center gap-2"><Rocket size={16} /> Доставка 7–14 дней</div>
           </div>
         </div>
       </div>
