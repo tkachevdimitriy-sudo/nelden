@@ -41,7 +41,7 @@ function HeroLeadForm() {
         <Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="name@domain.ru" />
       </div>
       <div className="flex items-end">
-        <Button type="submit" className="w-full bg-[#C8102E] hover:bg-[#a90d25]">Получить консультацию</Button>
+        <Button type="submit" className="w-full bg-[#0F2233] hover:bg-[#12324E]">Получить консультацию</Button>
       </div>
     </form>
   );
@@ -153,7 +153,7 @@ function Service() {
               <Textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Опишите проблему или оборудование" />
             </div>
             <div className="flex gap-3">
-              <Button type="submit" className="bg-[#C8102E] hover:bg-[#a90d25]">Отправить заявку</Button>
+              <Button type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">Отправить заявку</Button>
               <div className="text-xs text-[#6C757D] flex items-center gap-2"><Shield size={14} /> Данные защищены</div>
             </div>
           </div>
@@ -237,7 +237,7 @@ function Delivery() {
               </div>
             </div>
             <div className="mt-4">
-              <Button type="submit" className="bg-[#C8102E] hover:bg-[#a90d25]">Запросить точный расчёт</Button>
+              <Button type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">Запросить точный расчёт</Button>
             </div>
           </form>
         </div>
@@ -327,7 +327,7 @@ function Contacts() {
             </div>
           </div>
           <div className="mt-4">
-            <Button type="submit" className="bg-[#C8102E] hover:bg-[#a90d25]">Отправить</Button>
+            <Button type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">Отправить</Button>
           </div>
         </form>
       </div>
