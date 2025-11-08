@@ -27,7 +27,7 @@ function HeroLeadForm() {
     setForm({ name: "", email: "", phone: "" });
   };
   return (
-    <form onSubmit={onSubmit} className="bg-white/70 backdrop-blur-xl rounded-xl border border-black/5 p-4 grid grid-cols-1 md:grid-cols-4 gap-3 shadow-sm">
+    <form onSubmit={onSubmit} className="bg-white/70 backdrop-blur-xl rounded-xl border border-black/10 p-4 grid grid-cols-1 md:grid-cols-4 gap-3 shadow-sm">
       <div>
         <Label className="text-xs text-[#6C757D]">Имя</Label>
         <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Ваше имя" />
@@ -55,7 +55,7 @@ function Advantages() {
           {ADVANTAGES.map((a) => {
             const Ico = IconMap[a.icon] || CheckCircle2;
             return (
-              <Card key={a.title} className="border-black/5">
+              <Card key={a.title} className="border-black/10">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-[#1B365D]/10 text-[#0F2233] grid place-items-center">
@@ -84,7 +84,7 @@ function Equipment() {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {EQUIPMENT_CATEGORIES.map((c) => (
-            <Card key={c.key} className="overflow-hidden group border-black/5">
+            <Card key={c.key} className="overflow-hidden group border-black/10">
               <div className="aspect-[4/3] overflow-hidden">
                 <img src={c.img} alt={c.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
@@ -120,7 +120,7 @@ function Service() {
     <section className="relative py-16" id="service">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white to-[#F3F5F7]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-start">
-        <div className="bg-white/60 backdrop-blur-xl border border-black/5 rounded-2xl p-6">
+        <div className="bg-white/60 backdrop-blur-xl border border-black/10 rounded-2xl p-6">
           <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Сервисное обслуживание</h3>
           <p className="text-[#333] mb-6 leading-7">
             Сертифицированные специалисты в РФ. Гарантия и постгарантийная поддержка, оригинальные запчасти на складе.
@@ -134,7 +134,7 @@ function Service() {
             ))}
           </Accordion>
         </div>
-        <form onSubmit={submit} className="bg-white/70 backdrop-blur-xl border border-black/5 rounded-2xl p-6 shadow-sm">
+        <form onSubmit={submit} className="bg-white/70 backdrop-blur-xl border border-black/10 rounded-2xl p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-4 text-[#0F2233]">
             <Wrench size={18} />
             <h4 className="font-semibold">Онлайн‑заявка на выезд инженера</h4>
@@ -192,7 +192,7 @@ function Delivery() {
               ))}
             </ul>
           </div>
-          <form onSubmit={submit} className="bg-white/70 backdrop-blur-xl border border-black/5 rounded-2xl p-6 shadow-sm">
+          <form onSubmit={submit} className="bg-white/70 backdrop-blur-xl border border-black/10 rounded-2xl p-6 shadow-sm">
             <div className="flex items-center gap-2 mb-4 text-[#0F2233]">
               <Calculator size={18} />
               <h4 className="font-semibold">Калькулятор доставки (оценка)</h4>
@@ -227,11 +227,11 @@ function Delivery() {
               <div className="rounded-lg border border-dashed border-black/10 p-3 text-sm text-[#6C757D]">Рассчёт примерный и не является офертой</div>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-4">
-              <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
+              <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10">
                 <div className="text-xs text-[#6C757D]">Сроки</div>
                 <div className="text-[#0F2233] font-semibold flex items-center gap-2"><Clock size={16} /> {estimate.days[0]}–{estimate.days[1]} дней</div>
               </div>
-              <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
+              <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10">
                 <div className="text-xs text-[#6C757D]">Стоимость, €</div>
                 <div className="text-[#0F2233] font-semibold">≈ {estimate.cost}</div>
               </div>
@@ -257,25 +257,25 @@ function About() {
             полные линии розлива и упаковки жидких продуктов.
           </p>
           <ul className="grid grid-cols-2 gap-3 text-sm">
-            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
+            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10">
               <div className="text-[#0F2233] font-semibold">2002</div>
               <div className="text-[#6C757D]">год основания</div>
             </li>
-            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
+            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10">
               <div className="text-[#0F2233] font-semibold">20+ стран</div>
               <div className="text-[#6C757D]">география поставок</div>
             </li>
-            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
+            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10">
               <div className="text-[#0F2233] font-semibold">Сервис РФ</div>
               <div className="text-[#6C757D]">сертифицированные инженеры</div>
             </li>
-            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
+            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10">
               <div className="text-[#0F2233] font-semibold">Запчасти</div>
               <div className="text-[#6C757D]">оригинальные комплектующие</div>
             </li>
           </ul>
         </div>
-        <div className="rounded-2xl overflow-hidden border border-black/5 shadow-sm">
+        <div className="rounded-2xl overflow-hidden border border-black/10 shadow-sm">
           <img src="https://www.neldenindustry.it/wp-content/uploads/2024/10/mappa-nelden-nel-mondo-scaled.jpg" alt="География поставок" className="w-full h-full object-cover" />
         </div>
       </div>
@@ -302,11 +302,11 @@ function Contacts() {
             <li>E‑mail: info@company.ru</li>
             <li>Адрес: Москва, РФ</li>
           </ul>
-          <div className="rounded-2xl border border-black/5 bg-white h-64 grid place-items-center text-[#6C757D]">
+          <div className="rounded-2xl border border-black/10 bg-white h-64 grid place-items-center text-[#6C757D]">
             Карта будет добавлена после выбора платформы (Яндекс/2ГИС)
           </div>
         </div>
-        <form onSubmit={submit} className="bg-white/70 backdrop-blur-xl border border-black/5 rounded-2xl p-6 shadow-sm">
+        <form onSubmit={submit} className="bg-white/70 backdrop-blur-xl border border-black/10 rounded-2xl p-6 shadow-sm">
           <h4 className="font-semibold text-[#0F2233] mb-4">Напишите нам</h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -360,7 +360,7 @@ export default function Landing() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               {["Негазированные", "Газированные", "Сиропы", "Молочные"].map((t, i) => (
-                <div key={i} className="rounded-2xl p-4 border border-black/5 bg-white/60 backdrop-blur-xl shadow-sm">
+                <div key={i} className="rounded-2xl p-4 border border-black/10 bg-white/60 backdrop-blur-xl shadow-sm">
                   <div className="text-[#0F2233] font-semibold mb-1">{t}</div>
                   <div className="text-sm text-[#6C757D]">Линии для {t.toLowerCase()} напитков</div>
                 </div>
