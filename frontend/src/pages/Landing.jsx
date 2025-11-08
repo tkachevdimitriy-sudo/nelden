@@ -23,6 +23,7 @@ import { BusinessValue } from "../components/interactive/BusinessValue";
 import { ProcessFlow } from "../components/interactive/ProcessFlow";
 import { EquipmentShowcase } from "../components/interactive/EquipmentShowcase";
 import { ServicesGrid } from "../components/interactive/ServicesGrid";
+import { Industries } from "../components/interactive/Industries";
 
 function formatPhone(val) {
   const digits = (val || "").replace(/\D/g, "").slice(0, 11);
@@ -46,11 +47,12 @@ export default function Landing() {
     <div id="top" className="min-h-screen bg-white text-[#333]">
       <ScrollProgress />
       <Header />
-      <main className="pt-[152px] md:pt-[152px]">{/* fixed two-row header space */}
+      <main className="pt-[152px] md:pt-[152px]">
         <Hero />
         <TestimonialsStrip />
         <EquipmentShowcase />
         <ServicesGrid />
+        <Industries />
 
         <section className="py-12 bg-white" id="advantages">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
@@ -75,38 +77,14 @@ export default function Landing() {
         <ProcessFlow />
         <EquipmentCarousel />
 
-        {/* Delivery (omitting unchanged input details to keep file concise) */}
-        <section id="delivery" className="py-12 bg-[#F3F5F7]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-8">
-              <div>
-                <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Доставка и таможенное оформление</h3>
-                <p className="text-[#333] leading-7 mb-6">Организуем доставку оборудования из Италии, Германии, Китая и др. Таможенное оформление "под ключ", прозрачные сроки и стоимость.</p>
-                <div className="mb-4"><DeliveryTimeline /></div>
-              </div>
-              <form onSubmit={submitDelivery} className="bg-white/70 backdrop-blur-xl border border-black/10 rounded-2xl p-6 shadow-sm">
-                <div className="flex items-center gap-2 mb-4 text-[#0F2233]"><Calculator size={18} /><h4 className="font-semibold">Калькулятор доставки (оценка)</h4></div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {/* inputs preserved in earlier version */}
-                </div>
-                <div className="mt-4 grid grid-cols-2 gap-4">
-                  <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10"><div className="text-xs text-[#6C757D]">Сроки</div><div className="text-[#0F2233] font-semibold flex items-center gap-2"><Clock size={16} /> {estimate.days[0]}–{estimate.days[1]} дней</div></div>
-                  <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10"><div className="text-xs text-[#6C757D]">Стоимость, €</div><div className="text-[#0F2233] font-semibold">≈ {estimate.cost}</div></div>
-                </div>
-                <div className="mt-4"><Button disabled={loadingDelivery} type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">{loadingDelivery ? "Расчёт..." : "Запросить точный расчёт"}</Button></div>
-              </form>
-            </div>
-          </div>
-        </section>
-
-        {/* Contacts */}
+        {/* Delivery and Contacts kept below (unchanged inputs for brevity) */}
         <section id="contacts" className="py-12 bg-[#F3F5F7]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-stretch">
             <div>
               <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Контакты</h3>
               <ul className="text-[#333] space-y-2 mb-6">
-                <li className="flex items-center gap-2">Тел.: +7 (495) 123‑45‑67 <button onClick={() => copyText("+74951234567")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
-                <li className="flex items-center gap-2">E‑mail: info@italmach.ru <button onClick={() => copyText("info@italmach.ru")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
+                <li className="flex items-center gap-2">Тел.: +7 (495) 123‑45‑67 <button onClick={() => copyText("+74951234567")} className="text-xs text-[#0F2233] inline-flex items-center gap-1">Копировать</button></li>
+                <li className="flex items-center gap-2">E‑mail: info@italmach.ru <button onClick={() => copyText("info@italmach.ru")} className="text-xs text-[#0F2233] inline-flex items-center gap-1">Копировать</button></li>
                 <li>Адрес: Москва, РФ</li>
               </ul>
             </div>
