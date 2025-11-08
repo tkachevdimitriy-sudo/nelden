@@ -31,11 +31,11 @@ export const EquipmentCarousel = () => {
                 <div className="aspect-[4/3] overflow-hidden">
                   <img loading="lazy" src={c.img} alt={c.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-base text-[#0F2233]">{c.title}</CardTitle>
+                <CardHeader className="pb-1 min-h-[56px]">
+                  <CardTitle className="text-base text-[#0F2233] leading-snug">{c.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-1 flex flex-col">
-                  <p className="text-sm text-[#333] leading-6 mb-3 min-h-[48px]">{c.desc}</p>
+                  <p className="text-sm text-[#333] leading-6 mb-3 min-h-[64px]">{c.desc}</p>
                   <div className="mt-auto pt-1">
                     <a href="#contacts">
                       <Button variant="outline" className="w-full border-[#0F2233] text-[#0F2233] hover:bg-[#0F2233] hover:text-white">
