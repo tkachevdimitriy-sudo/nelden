@@ -21,7 +21,6 @@ import { CVIdentify } from "../components/interactive/CVIdentify";
 import { TestimonialsStrip } from "../components/interactive/TestimonialsStrip";
 import { PremiumBadges } from "../components/interactive/PremiumBadges";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "../components/ui/breadcrumb";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../components/ui/dialog";
 import { BusinessValue } from "../components/interactive/BusinessValue";
 import { ProcessFlow } from "../components/interactive/ProcessFlow";
 import { EquipmentBackdrop } from "../components/interactive/EquipmentBackdrop";
@@ -39,18 +38,7 @@ export default function Landing() {
   const [loadingDelivery, setLoadingDelivery] = React.useState(false);
   const [loadingService, setLoadingService] = React.useState(false);
   const [loadingContact, setLoadingContact] = React.useState(false);
-  const [exitOpen, setExitOpen] = React.useState(false);
-  const [stickyCTA, setStickyCTA] = React.useState(false);
   const estimate = React.useMemo(() => mockDeliveryEstimate({ origin, region, weight: Number(weight) || 0 }), [origin, region, weight]);
-
-  React.useEffect(() => {
-    const onMouseLeave = (e) => { if (e.clientY <= 0) setExitOpen(true); };
-    document.addEventListener("mouseleave", onMouseLeave);
-    const hero = document.getElementById("top");
-    const io = new IntersectionObserver(([entry]) => setStickyCTA(!entry.isIntersecting), { threshold: 0 });
-    if (hero) io.observe(hero);
-    return () => { document.removeEventListener("mouseleave", onMouseLeave); io.disconnect(); };
-  }, []);
 
   const submitService = (e) => { e.preventDefault(); const form = Object.fromEntries(new FormData(e.currentTarget)); if (!form.name || !form.phone) return toast.error("Имя и телефон обязательны"); setLoadingService(true); setTimeout(() => { saveMockLead("service_call", form); setLoadingService(false); toast.success("Заявка на сервис принята"); e.currentTarget.reset(); }, 600); };
   const submitDelivery = (e) => { e.preventDefault(); setLoadingDelivery(true); setTimeout(() => { saveMockLead("delivery_quote", { origin, region, weight }); setLoadingDelivery(false); toast.success("Запрос на расчёт доставки сохранён"); }, 500); };
@@ -102,7 +90,6 @@ export default function Landing() {
         <TestimonialsStrip />
         <EquipmentRecommender />
 
-        {/* Сервис */}
         <section className="relative py-16" id="service">
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white to-[#F3F5F7]" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-start">
@@ -113,7 +100,6 @@ export default function Landing() {
                 {SERVICES.map((s, idx) => (<AccordionItem key={idx} value={`item-${idx}`}><AccordionTrigger className="text-left text-[#0F2233]">{s.title}</AccordionTrigger><AccordionContent className="text-sm text-[#333] leading-6">{s.content}</AccordionContent></AccordionItem>))}
               </Accordion>
             </div>
-            {/* Сохраняем сервисную форму */}
             <form onSubmit={submitService} className="bg-white/70 backdrop-blur-xl border border-black/10 rounded-2xl p-6 shadow-sm">
               <div className="flex items-center gap-2 mb-4 text-[#0F2233]"><Wrench size={18} /><h4 className="font-semibold">Онлайн‑заявка на выезд инженера</h4></div>
               <div className="grid grid-cols-1 gap-4">
@@ -126,7 +112,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* Контакты без формы: только данные + фото/фон */}
         <section id="contacts" className="py-16 bg-[#F3F5F7]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-stretch">
             <div>
@@ -146,23 +131,6 @@ export default function Landing() {
       </main>
       <Footer />
       <AIChatAssistant />
-
-      {stickyCTA && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-t border-black/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-            <div className="text-sm text-[#0F2233] font-medium">Нужна консультация по подбору линии? Ответим за 15 минут.</div>
-            <a href="#contacts"><Button className="bg-[#0F2233] hover:bg-[#12324E]">Оставить заявку</Button></a>
-          </div>
-        </div>
-      )}
-
-      <Dialog open={exitOpen} onOpenChange={setExitOpen}>
-        <DialogContent className="max-w-md">
-          <DialogHeader><DialogTitle>Уйдёте без расчёта?</DialogTitle></DialogHeader>
-          <p className="text-sm text-[#6C757D]">Мы бесплатно подготовим ориентировочную конфигурацию и сроки поставки под вашу задачу.</p>
-          <div className="mt-3"><a href="#contacts" onClick={() => setExitOpen(false)}><Button className="bg-[#0F2233] hover:bg-[#12324E] w-full">Получить предложение</Button></a></div>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

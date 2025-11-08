@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Button } from "../../components/ui/button";
-import { ArrowDown, PlayCircle } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -11,23 +11,15 @@ if (typeof window !== "undefined" && gsap && !gsap.core.globals().ScrollTrigger)
 export const Hero = () => {
   const videoRef = useRef(null);
   const sectionRef = useRef(null);
-  const [hovering, setHovering] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.to("#heroOverlay", { scrollTrigger: { trigger: sectionRef.current, start: "top top", end: "+=60%", scrub: true }, opacity: 0.85 });
       gsap.fromTo("#heroTitle", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power2.out", delay: 0.1 });
-      gsap.fromTo("#heroTiles > div", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", stagger: 0.08, delay: 0.2 });
+      gsap.fromTo("#heroSub", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", delay: 0.2 });
     }, sectionRef);
     return () => ctx.revert();
   }, []);
-
-  const onMouseMoveCTA = (e) => {
-    const btn = e.currentTarget; const rect = btn.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2; const y = e.clientY - rect.top - rect.height / 2;
-    btn.style.transform = `translate(${x * 0.06}px, ${y * 0.06}px)`;
-  };
-  const resetCTA = (e) => { e.currentTarget.style.transform = "translate(0,0)"; };
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden">
@@ -39,34 +31,18 @@ export const Hero = () => {
         <div id="heroOverlay" className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/70 to-[#F3F5F7]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-10 items-center">
-        <div>
-          <div className="text-[#0F2233] text-sm font-semibold tracking-wider uppercase mb-3">Итальянские решения для промышленного розлива</div>
-          <h1 id="heroTitle" className="font-display font-extrabold leading-tight text-[#0F2233]" style={{ fontSize: "clamp(34px, 5vw, 60px)" }}>
-            Инжиниринг и поставки технологических линий под KPI вашего бизнеса
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="max-w-3xl">
+          <h1 id="heroTitle" className="font-display font-extrabold leading-tight text-[#0F2233]" style={{ fontSize: "clamp(36px, 6vw, 64px)" }}>
+            Линии розлива и моноблоки для напиточной индустрии
           </h1>
-          <p className="mt-4 text-lg text-[#333] max-w-xl">
-            От технического задания до запуска и SLA‑сервиса. Гарантии по срокам, бюджету и эффективности. CE/EAC, ISO, склад запчастей и инженеры в РФ.
+          <p id="heroSub" className="mt-3 text-xl text-[#0F2233] opacity-80">
+            Производство, монтаж и постпродажный сервис. Made in Italy.
           </p>
           <div className="mt-6 flex flex-wrap gap-3 items-center">
-            <button onMouseMove={onMouseMoveCTA} onMouseLeave={resetCTA} onMouseEnter={() => setHovering(true)} onBlur={() => setHovering(false)} className="relative inline-flex items-center justify-center h-12 px-6 rounded-lg bg-[#0F2233] text-white shadow-sm transition-[background,transform] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-[#12324E] focus-visible:outline-none">
-              Получить коммерческое предложение
-              <span className="ml-2 transition-opacity" style={{ opacity: hovering ? 1 : 0 }}><PlayCircle size={18} /></span>
-            </button>
-            <a href="#equipment" className="inline-flex items-center h-12 px-6 rounded-lg border border-[#0F2233]/20 text-[#0F2233] bg-white/70 backdrop-blur-xl hover:bg-white/90 transition-colors">Смотреть оборудование</a>
+            <a href="#equipment" className="inline-flex items-center h-12 px-6 rounded-lg bg-[#0F2233] text-white hover:bg-[#12324E] transition-colors">Каталог оборудования</a>
+            <a href="#about" className="inline-flex items-center h-12 px-6 rounded-lg border border-[#0F2233]/20 text-[#0F2233] bg-white/70 backdrop-blur-xl hover:bg-white/90 transition-colors">О компании</a>
           </div>
-          <div id="heroTiles" className="mt-8 grid grid-cols-2 gap-4">
-            {["Негазированные", "Газированные", "Сиропы", "Молочные"].map((t, i) => (
-              <div key={i} className="rounded-2xl p-4 border border-black/10 bg-white/70 backdrop-blur-xl shadow-sm">
-                <div className="text-[#0F2233] font-semibold mb-1">{t}</div>
-                <div className="text-sm text-[#6C757D]">Линии для {t.toLowerCase()} напитков</div>
-              </div>
-            ))}
-          </div>
-        </div>
-        {/* Right visual panel instead of form */}
-        <div className="rounded-2xl border border-black/10 bg-white/50 backdrop-blur-xl overflow-hidden shadow-sm">
-          <img src="https://www.neldenindustry.it/wp-content/uploads/2024/10/imbottigliatrice-riempitrice-lattine.jpg" alt="Индустриальная линия" className="w-full h-full object-cover" />
         </div>
       </div>
 
