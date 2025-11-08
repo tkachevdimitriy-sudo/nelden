@@ -289,6 +289,8 @@ export default function Landing() {
           </div>
         </section>
       </main>
+      <AIChatAssistant />
+
       <Footer />
     </div>
   );
