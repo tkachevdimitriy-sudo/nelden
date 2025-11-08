@@ -76,7 +76,7 @@ function Advantages() {
 
 function Equipment() {
   return (
-    <section className="py-16 bg-[#F8F9FA]" id="equipment">
+    <section className="py-16 bg-[#F3F5F7]" id="equipment">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between mb-8">
           <h2 className="text-2xl md:text-3xl font-bold text-[#0F2233]">Основные категории оборудования</h2>
@@ -174,7 +174,7 @@ function Delivery() {
     toast.success("Запрос на расчёт доставки сохранён");
   };
   return (
-    <section id="delivery" className="py-16 bg-[#F8F9FA]">
+    <section id="delivery" className="py-16 bg-[#F3F5F7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8">
           <div>
@@ -227,11 +227,11 @@ function Delivery() {
               <div className="rounded-lg border border-dashed border-black/10 p-3 text-sm text-[#6C757D]">Рассчёт примерный и не является офертой</div>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-4">
-              <div className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
+              <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
                 <div className="text-xs text-[#6C757D]">Сроки</div>
                 <div className="text-[#0F2233] font-semibold flex items-center gap-2"><Clock size={16} /> {estimate.days[0]}–{estimate.days[1]} дней</div>
               </div>
-              <div className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
+              <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
                 <div className="text-xs text-[#6C757D]">Стоимость, €</div>
                 <div className="text-[#0F2233] font-semibold">≈ {estimate.cost}</div>
               </div>
@@ -257,19 +257,19 @@ function About() {
             полные линии розлива и упаковки жидких продуктов.
           </p>
           <ul className="grid grid-cols-2 gap-3 text-sm">
-            <li className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
+            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
               <div className="text-[#0F2233] font-semibold">2002</div>
               <div className="text-[#6C757D]">год основания</div>
             </li>
-            <li className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
+            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
               <div className="text-[#0F2233] font-semibold">20+ стран</div>
               <div className="text-[#6C757D]">география поставок</div>
             </li>
-            <li className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
+            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
               <div className="text-[#0F2233] font-semibold">Сервис РФ</div>
               <div className="text-[#6C757D]">сертифицированные инженеры</div>
             </li>
-            <li className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
+            <li className="bg-[#F3F5F7] rounded-lg p-3 border border-black/5">
               <div className="text-[#0F2233] font-semibold">Запчасти</div>
               <div className="text-[#6C757D]">оригинальные комплектующие</div>
             </li>
@@ -293,7 +293,7 @@ function Contacts() {
     setForm({ name: "", email: "", phone: "", notes: "" });
   };
   return (
-    <section id="contacts" className="py-16 bg-[#F8F9FA]">
+    <section id="contacts" className="py-16 bg-[#F3F5F7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-start">
         <div>
           <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Контакты</h3>
@@ -343,7 +343,7 @@ export default function Landing() {
         {/* Hero */}
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 -z-10">
-            <div className="absolute inset-0 bg-[#F8F9FA]" />
+            <div className="absolute inset-0 bg-[#F3F5F7]" />
             <div className="absolute -top-20 -right-20 w-[480px] h-[480px] rounded-full bg-[#1B365D]/5 blur-3xl" />
           </div>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-10 items-center">
