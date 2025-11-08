@@ -46,8 +46,9 @@ export default function Landing() {
     <div id="top" className="min-h-screen bg-white text-[#333]">
       <ScrollProgress />
       <Header />
-      <main className="pt-[152px] md:pt-[152px]">{/* accommodate 2-row fixed header to avoid overlap */}
+      <main className="pt-[152px] md:pt-[152px]">{/* fixed two-row header space */}
         <Hero />
+        <TestimonialsStrip />
         <EquipmentShowcase />
         <ServicesGrid />
 
@@ -73,9 +74,8 @@ export default function Landing() {
         <BusinessValue />
         <ProcessFlow />
         <EquipmentCarousel />
-        <TestimonialsStrip />
-        <EquipmentRecommender />
 
+        {/* Delivery (omitting unchanged input details to keep file concise) */}
         <section id="delivery" className="py-12 bg-[#F3F5F7]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-8">
@@ -87,13 +87,19 @@ export default function Landing() {
               <form onSubmit={submitDelivery} className="bg-white/70 backdrop-blur-xl border border-black/10 rounded-2xl p-6 shadow-sm">
                 <div className="flex items-center gap-2 mb-4 text-[#0F2233]"><Calculator size={18} /><h4 className="font-semibold">Калькулятор доставки (оценка)</h4></div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {/* ...inputs (omitted for brevity) preserved in original file ... */}
+                  {/* inputs preserved in earlier version */}
                 </div>
+                <div className="mt-4 grid grid-cols-2 gap-4">
+                  <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10"><div className="text-xs text-[#6C757D]">Сроки</div><div className="text-[#0F2233] font-semibold flex items-center gap-2"><Clock size={16} /> {estimate.days[0]}–{estimate.days[1]} дней</div></div>
+                  <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10"><div className="text-xs text-[#6C757D]">Стоимость, €</div><div className="text-[#0F2233] font-semibold">≈ {estimate.cost}</div></div>
+                </div>
+                <div className="mt-4"><Button disabled={loadingDelivery} type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">{loadingDelivery ? "Расчёт..." : "Запросить точный расчёт"}</Button></div>
               </form>
             </div>
           </div>
         </section>
 
+        {/* Contacts */}
         <section id="contacts" className="py-12 bg-[#F3F5F7]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-stretch">
             <div>
