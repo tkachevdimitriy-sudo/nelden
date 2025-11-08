@@ -24,6 +24,7 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { BusinessValue } from "../components/interactive/BusinessValue";
 import { ProcessFlow } from "../components/interactive/ProcessFlow";
 import { EquipmentBackdrop } from "../components/interactive/EquipmentBackdrop";
+import { TrustBadges } from "../components/interactive/TrustBadges";
 
 function formatPhone(val) {
   const digits = (val || "").replace(/\D/g, "").slice(0, 11);
@@ -34,14 +35,22 @@ function formatPhone(val) {
 export default function Landing() {
   const [origin, setOrigin] = React.useState("italy");
   const [region, setRegion] = React.useState("mow");
+  const [country, setCountry] = React.useState("italy");
   const [weight, setWeight] = React.useState(100);
   const [loadingDelivery, setLoadingDelivery] = React.useState(false);
   const [loadingService, setLoadingService] = React.useState(false);
   const [loadingContact, setLoadingContact] = React.useState(false);
-  const estimate = React.useMemo(() => mockDeliveryEstimate({ origin, region, weight: Number(weight) || 0 }), [origin, region, weight]);
+
+  const mappedOrigin = React.useMemo(() => {
+    if (country === 'germany') return 'eu';
+    if (country === 'china') return 'asia';
+    return 'italy';
+  }, [country]);
+
+  const estimate = React.useMemo(() => mockDeliveryEstimate({ origin: mappedOrigin, region, weight: Number(weight) || 0 }), [mappedOrigin, region, weight]);
 
   const submitService = (e) => { e.preventDefault(); const form = Object.fromEntries(new FormData(e.currentTarget)); if (!form.name || !form.phone) return toast.error("Имя и телефон обязательны"); setLoadingService(true); setTimeout(() => { saveMockLead("service_call", form); setLoadingService(false); toast.success("Заявка на сервис принята"); e.currentTarget.reset(); }, 600); };
-  const submitDelivery = (e) => { e.preventDefault(); setLoadingDelivery(true); setTimeout(() => { saveMockLead("delivery_quote", { origin, region, weight }); setLoadingDelivery(false); toast.success("Запрос на расчёт доставки сохранён"); }, 500); };
+  const submitDelivery = (e) => { e.preventDefault(); setLoadingDelivery(true); setTimeout(() => { saveMockLead("delivery_quote", { origin: mappedOrigin, region, weight }); setLoadingDelivery(false); toast.success("Запрос на расчёт доставки сохранён"); }, 500); };
   const copyText = async (text) => { try { await navigator.clipboard.writeText(text); toast.success("Скопировано"); } catch { toast.error("Не удалось скопировать"); } };
 
   const map = { "": "Главная", equipment: "Оборудование", service: "Сервис", delivery: "Доставка", about: "О компании", contacts: "Контакты" };
@@ -67,6 +76,8 @@ export default function Landing() {
         </div>
 
         <Hero />
+        <TrustBadges />
+
         <section className="py-10 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl md:text-3xl font-extrabold text-[#0F2233] mb-2">Индустриальные решения для воды, напитков и молочки</h2>
@@ -97,7 +108,15 @@ export default function Landing() {
               <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Сервисное обслуживание</h3>
               <p className="text-[#333] mb-6 leading-7">Сертифицированные специалисты в РФ. Гарантия и постгарантийная поддержка, оригинальные запчасти на складе.</p>
               <Accordion type="single" collapsible className="w-full">
-                {SERVICES.map((s, idx) => (<AccordionItem key={idx} value={`item-${idx}`}><AccordionTrigger className="text-left text-[#0F2233]">{s.title}</AccordionTrigger><AccordionContent className="text-sm text-[#333] leading-6">{s.content}</AccordionContent></AccordionItem>))}
+                {SERVICES.map((s, idx) => (
+                  <AccordionItem key={idx} value={`item-${idx}`}>
+                    <AccordionTrigger className="text-left text-[#0F2233]">{s.title}</AccordionTrigger>
+                    <AccordionContent className="text-sm text-[#333] leading-6">
+                      {s.content}
+                      <div className="mt-3"><a href="#contacts" className="text-[#0F2233] underline">Подробнее</a></div>
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
               </Accordion>
             </div>
             <form onSubmit={submitService} className="bg-white/70 backdrop-blur-xl border border-black/10 rounded-2xl p-6 shadow-sm">
@@ -112,12 +131,59 @@ export default function Landing() {
           </div>
         </section>
 
+        <section id="delivery" className="py-16 bg-[#F3F5F7]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-8">
+              <div>
+                <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Доставка и таможенное оформление</h3>
+                <p className="text-[#333] leading-7 mb-6">Организуем доставку оборудования из Италии, Германии, Китая и др. Таможенное оформление "под ключ", прозрачные сроки и стоимость.</p>
+                <DeliveryTimeline />
+              </div>
+              <form onSubmit={submitDelivery} className="bg-white/70 backdrop-blur-xl border border-black/10 rounded-2xl p-6 shadow-sm">
+                <div className="flex items-center gap-2 mb-4 text-[#0F2233]"><Calculator size={18} /><h4 className="font-semibold">Калькулятор доставки (оценка)</h4></div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-xs text-[#6C757D]">Страна отправки</Label>
+                    <Select value={country} onValueChange={setCountry}>
+                      <SelectTrigger className="w-full"><SelectValue placeholder="Выберите" /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="italy">Италия</SelectItem>
+                        <SelectItem value="germany">Германия</SelectItem>
+                        <SelectItem value="china">Китай</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#6C757D]">Регион РФ</Label>
+                    <Select value={region} onValueChange={setRegion}>
+                      <SelectTrigger className="w-full"><SelectValue placeholder="Выберите" /></SelectTrigger>
+                      <SelectContent>
+                        {RUSSIA_REGIONS.map((r) => (<SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#6C757D]">Масса партии, кг</Label>
+                    <Input type="number" min={1} value={weight} onChange={(e) => setWeight(e.target.value)} />
+                  </div>
+                  <div className="rounded-lg border border-dashed border-black/10 p-3 text-sm text-[#6C757D]">Рассчёт примерный и не является офертой</div>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-4">
+                  <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10"><div className="text-xs text-[#6C757D]">Сроки</div><div className="text-[#0F2233] font-semibold flex items-center gap-2"><Clock size={16} /> {estimate.days[0]}–{estimate.days[1]} дней</div></div>
+                  <div className="bg-[#F3F5F7] rounded-lg p-3 border border-black/10"><div className="text-xs text-[#6C757D]">Стоимость, €</div><div className="text-[#0F2233] font-semibold">≈ {estimate.cost}</div></div>
+                </div>
+                <div className="mt-4"><Button disabled={loadingDelivery} type="submit" className="bg-[#0F2233] hover:bg-[#12324E]">{loadingDelivery ? "Расчёт..." : "Запросить точный расчёт"}</Button></div>
+              </form>
+            </div>
+          </div>
+        </section>
+
         <section id="contacts" className="py-16 bg-[#F3F5F7]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-stretch">
             <div>
               <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Контакты</h3>
               <ul className="text-[#333] space-y-2 mb-6">
-                <li className="flex items-center gap-2">Тел.: +7 (000) 000‑00‑00 <button onClick={() => copyText("+7 (000) 000-00-00")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
+                <li className="flex items-center gap-2">Тел.: +7 (800) 555‑35‑35 <button onClick={() => copyText("+78005553535")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
                 <li className="flex items-center gap-2">E‑mail: info@company.ru <button onClick={() => copyText("info@company.ru")} className="text-xs text-[#0F2233] inline-flex items-center gap-1"><Copy size={14} />Копировать</button></li>
                 <li>Адрес: Москва, РФ</li>
               </ul>
