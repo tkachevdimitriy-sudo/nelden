@@ -103,6 +103,9 @@ export default function Landing() {
         {/* Карусель оборудования */}
         <EquipmentCarousel />
         <EquipmentRecommender />
+        {/* Клиенты */}
+        <TestimonialsStrip />
+
 
         {/* Сервис */}
         <section className="relative py-16" id="service">
