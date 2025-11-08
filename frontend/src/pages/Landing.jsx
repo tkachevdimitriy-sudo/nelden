@@ -20,6 +20,8 @@ import { AIChatAssistant } from "../components/interactive/AIChatAssistant";
 import { EquipmentRecommender } from "../components/interactive/EquipmentRecommender";
 import { CVIdentify } from "../components/interactive/CVIdentify";
 
+import { TestimonialsStrip } from "../components/interactive/TestimonialsStrip";
+
 export default function Landing() {
   const [origin, setOrigin] = React.useState("italy");
   const [region, setRegion] = React.useState("mow");
