@@ -15,12 +15,12 @@ export const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-xl border-b border-black/5">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="#top" className="font-semibold tracking-tight text-[#1B365D] text-lg">
+        <a href="#top" className="font-semibold tracking-tight text-[#0F2233] text-lg">
           Официальный представитель
         </a>
         <nav className="hidden md:flex items-center gap-6">
           {nav.map((n) => (
-            <a key={n.href} href={n.href} className="text-sm text-[#333] hover:text-[#1B365D] transition-colors">
+            <a key={n.href} href={n.href} className="text-sm text-[#333] hover:text-[#0F2233] transition-colors">
               {n.label}
             </a>
           ))}
@@ -29,7 +29,7 @@ export const Header = () => {
           </a>
         </nav>
         <div className="md:hidden flex items-center gap-3">
-          <a href="tel:+7" className="text-[#1B365D]" aria-label="Позвонить">
+          <a href="tel:+7" className="text-[#0F2233]" aria-label="Позвонить">
             <Phone size={18} />
           </a>
           <button onClick={() => setOpen((v) => !v)} aria-label="Меню">
