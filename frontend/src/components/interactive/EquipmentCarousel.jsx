@@ -27,18 +27,18 @@ export const EquipmentCarousel = () => {
         >
           {EQUIPMENT_CATEGORIES.map((c) => (
             <SwiperSlide key={c.key} style={{ height: "100%" }}>
-              <Card className="h-full flex flex-col overflow-hidden group border-black/10">
+              <Card className="h-full flex flex-col overflow-hidden group border-black/10 pb-4">
                 <div className="aspect-[4/3] overflow-hidden flex-shrink-0">
                   <img loading="lazy" src={c.img} alt={c.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
-                <CardHeader className="pb-1 min-h-[56px]">
+                <CardHeader className="pb-1 min-h-[60px]">
                   <CardTitle className="text-base text-[#0F2233] leading-snug">{c.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="flex-1 flex flex-col">
-                  <p className="text-sm text-[#333] leading-6 mb-3 min-h-[64px]">{c.desc}</p>
-                  <div className="mt-auto pt-1">
+                <CardContent className="flex-1 flex flex-col pt-0">
+                  <p className="text-sm text-[#333] leading-6 mb-3 min-h-[72px]">{c.desc}</p>
+                  <div className="mt-auto">
                     <a href="#contacts">
-                      <Button variant="outline" className="w-full border-[#0F2233] text-[#0F2233] hover:bg-[#0F2233] hover:text-white">
+                      <Button variant="outline" className="w-full border-[#0F2233] text-[#0F2233] hover:bg-[#0F2233] hover:text-white h-10">
                         Запросить предложение
                       </Button>
                     </a>

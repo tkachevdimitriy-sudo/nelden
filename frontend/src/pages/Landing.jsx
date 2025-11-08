@@ -19,8 +19,8 @@ import { ScrollProgress } from "../components/interactive/ScrollProgress";
 import { AIChatAssistant } from "../components/interactive/AIChatAssistant";
 import { EquipmentRecommender } from "../components/interactive/EquipmentRecommender";
 import { CVIdentify } from "../components/interactive/CVIdentify";
-
 import { TestimonialsStrip } from "../components/interactive/TestimonialsStrip";
+import { PremiumBadges } from "../components/interactive/PremiumBadges";
 
 export default function Landing() {
   const [origin, setOrigin] = React.useState("italy");
@@ -102,12 +102,12 @@ export default function Landing() {
           </div>
         </section>
 
+        <PremiumBadges />
+
         {/* Карусель оборудования */}
         <EquipmentCarousel />
-        <EquipmentRecommender />
-        {/* Клиенты */}
         <TestimonialsStrip />
-
+        <EquipmentRecommender />
 
         {/* Сервис */}
         <section className="relative py-16" id="service">
@@ -294,9 +294,8 @@ export default function Landing() {
           </div>
         </section>
       </main>
-      <AIChatAssistant />
-
       <Footer />
+      <AIChatAssistant />
     </div>
   );
 }
