@@ -25,7 +25,7 @@ export const Header = () => {
             </a>
           ))}
           <a href="#contacts">
-            <Button className="bg-[#C8102E] hover:bg-[#a90d25] text-white">Консультация</Button>
+            <Button className="bg-[#0F2233] hover:bg-[#12324E] text-white">Консультация</Button>
           </a>
         </nav>
         <div className="md:hidden flex items-center gap-3">
@@ -51,7 +51,7 @@ export const Header = () => {
               </a>
             ))}
             <a href="#contacts" onClick={() => setOpen(false)}>
-              <Button className="w-full bg-[#C8102E] hover:bg-[#a90d25] text-white">Консультация</Button>
+              <Button className="w-full bg-[#0F2233] hover:bg-[#12324E] text-white">Консультация</Button>
             </a>
             <div className="flex items-center gap-3 text-sm text-[#6C757D]">
               <Mail size={16} /> info@company.ru
