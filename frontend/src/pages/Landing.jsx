@@ -58,10 +58,10 @@ function Advantages() {
               <Card key={a.title} className="border-black/5">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#1B365D]/10 text-[#1B365D] grid place-items-center">
+                    <div className="w-10 h-10 rounded-lg bg-[#1B365D]/10 text-[#0F2233] grid place-items-center">
                       <Ico size={18} />
                     </div>
-                    <CardTitle className="text-base text-[#1B365D]">{a.title}</CardTitle>
+                    <CardTitle className="text-base text-[#0F2233]">{a.title}</CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent className="text-sm text-[#333] leading-6">{a.desc}</CardContent>
@@ -79,7 +79,7 @@ function Equipment() {
     <section className="py-16 bg-[#F8F9FA]" id="equipment">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-[#1B365D]">Основные категории оборудования</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-[#0F2233]">Основные категории оборудования</h2>
           <a href="#contacts" className="text-[#C8102E] text-sm hover:underline">Запросить цену и сроки</a>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -89,7 +89,7 @@ function Equipment() {
                 <img src={c.img} alt={c.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
               <CardHeader>
-                <CardTitle className="text-base text-[#1B365D]">{c.title}</CardTitle>
+                <CardTitle className="text-base text-[#0F2233]">{c.title}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-[#333] leading-6 mb-3">{c.desc}</p>
@@ -121,21 +121,21 @@ function Service() {
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white to-[#F8F9FA]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-start">
         <div className="bg-white/60 backdrop-blur-xl border border-black/5 rounded-2xl p-6">
-          <h3 className="text-2xl font-bold text-[#1B365D] mb-4">Сервисное обслуживание</h3>
+          <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Сервисное обслуживание</h3>
           <p className="text-[#333] mb-6 leading-7">
             Сертифицированные специалисты в РФ. Гарантия и постгарантийная поддержка, оригинальные запчасти на складе.
           </p>
           <Accordion type="single" collapsible className="w-full">
             {SERVICES.map((s, idx) => (
               <AccordionItem key={idx} value={`item-${idx}`}>
-                <AccordionTrigger className="text-left text-[#1B365D]">{s.title}</AccordionTrigger>
+                <AccordionTrigger className="text-left text-[#0F2233]">{s.title}</AccordionTrigger>
                 <AccordionContent className="text-sm text-[#333] leading-6">{s.content}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
         </div>
         <form onSubmit={submit} className="bg-white/70 backdrop-blur-xl border border-black/5 rounded-2xl p-6 shadow-sm">
-          <div className="flex items-center gap-2 mb-4 text-[#1B365D]">
+          <div className="flex items-center gap-2 mb-4 text-[#0F2233]">
             <Wrench size={18} />
             <h4 className="font-semibold">Онлайн‑заявка на выезд инженера</h4>
           </div>
@@ -178,7 +178,7 @@ function Delivery() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8">
           <div>
-            <h3 className="text-2xl font-bold text-[#1B365D] mb-4">Доставка и таможенное оформление</h3>
+            <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Доставка и таможенное оформление</h3>
             <p className="text-[#333] leading-7 mb-6">
               Организуем доставку оборудования из Италии, ЕС, Азии и США. Таможенное оформление "под ключ", прозрачные сроки и стоимость.
             </p>
@@ -188,12 +188,12 @@ function Delivery() {
                 { t: "Страхование и упаковка", i: <Shield size={16} /> },
                 { t: "Поставка до двери и шеф‑монтаж", i: <Truck size={16} /> },
               ].map((s, idx) => (
-                <li key={idx} className="flex items-center gap-3 text-[#333]"><span className="text-[#1B365D]">{s.i}</span>{s.t}</li>
+                <li key={idx} className="flex items-center gap-3 text-[#333]"><span className="text-[#0F2233]">{s.i}</span>{s.t}</li>
               ))}
             </ul>
           </div>
           <form onSubmit={submit} className="bg-white/70 backdrop-blur-xl border border-black/5 rounded-2xl p-6 shadow-sm">
-            <div className="flex items-center gap-2 mb-4 text-[#1B365D]">
+            <div className="flex items-center gap-2 mb-4 text-[#0F2233]">
               <Calculator size={18} />
               <h4 className="font-semibold">Калькулятор доставки (оценка)</h4>
             </div>
@@ -229,11 +229,11 @@ function Delivery() {
             <div className="mt-4 grid grid-cols-2 gap-4">
               <div className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
                 <div className="text-xs text-[#6C757D]">Сроки</div>
-                <div className="text-[#1B365D] font-semibold flex items-center gap-2"><Clock size={16} /> {estimate.days[0]}–{estimate.days[1]} дней</div>
+                <div className="text-[#0F2233] font-semibold flex items-center gap-2"><Clock size={16} /> {estimate.days[0]}–{estimate.days[1]} дней</div>
               </div>
               <div className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
                 <div className="text-xs text-[#6C757D]">Стоимость, €</div>
-                <div className="text-[#1B365D] font-semibold">≈ {estimate.cost}</div>
+                <div className="text-[#0F2233] font-semibold">≈ {estimate.cost}</div>
               </div>
             </div>
             <div className="mt-4">
@@ -251,26 +251,26 @@ function About() {
     <section id="about" className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-center">
         <div>
-          <h3 className="text-2xl font-bold text-[#1B365D] mb-4">О компании</h3>
+          <h3 className="text-2xl font-bold text-[#0F2233] mb-4">О компании</h3>
           <p className="text-[#333] leading-7 mb-4">
             Итальянская компания с опытом в напиточной индустрии с 2002 года. Специализация — моноблоки розлива и
             полные линии розлива и упаковки жидких продуктов.
           </p>
           <ul className="grid grid-cols-2 gap-3 text-sm">
             <li className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
-              <div className="text-[#1B365D] font-semibold">2002</div>
+              <div className="text-[#0F2233] font-semibold">2002</div>
               <div className="text-[#6C757D]">год основания</div>
             </li>
             <li className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
-              <div className="text-[#1B365D] font-semibold">20+ стран</div>
+              <div className="text-[#0F2233] font-semibold">20+ стран</div>
               <div className="text-[#6C757D]">география поставок</div>
             </li>
             <li className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
-              <div className="text-[#1B365D] font-semibold">Сервис РФ</div>
+              <div className="text-[#0F2233] font-semibold">Сервис РФ</div>
               <div className="text-[#6C757D]">сертифицированные инженеры</div>
             </li>
             <li className="bg-[#F8F9FA] rounded-lg p-3 border border-black/5">
-              <div className="text-[#1B365D] font-semibold">Запчасти</div>
+              <div className="text-[#0F2233] font-semibold">Запчасти</div>
               <div className="text-[#6C757D]">оригинальные комплектующие</div>
             </li>
           </ul>
@@ -296,7 +296,7 @@ function Contacts() {
     <section id="contacts" className="py-16 bg-[#F8F9FA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-start">
         <div>
-          <h3 className="text-2xl font-bold text-[#1B365D] mb-4">Контакты</h3>
+          <h3 className="text-2xl font-bold text-[#0F2233] mb-4">Контакты</h3>
           <ul className="text-[#333] space-y-2 mb-6">
             <li>Тел.: +7 (000) 000‑00‑00</li>
             <li>E‑mail: info@company.ru</li>
@@ -307,7 +307,7 @@ function Contacts() {
           </div>
         </div>
         <form onSubmit={submit} className="bg-white/70 backdrop-blur-xl border border-black/5 rounded-2xl p-6 shadow-sm">
-          <h4 className="font-semibold text-[#1B365D] mb-4">Напишите нам</h4>
+          <h4 className="font-semibold text-[#0F2233] mb-4">Напишите нам</h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <Label className="text-xs text-[#6C757D]">Имя</Label>
@@ -348,8 +348,8 @@ export default function Landing() {
           </div>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-10 items-center">
             <div>
-              <div className="text-[#1B365D] text-sm font-semibold tracking-wider uppercase mb-3">{BRAND.tagline}</div>
-              <h1 className="text-3xl md:text-5xl font-extrabold text-[#1B365D] leading-tight">
+              <div className="text-[#0F2233] text-sm font-semibold tracking-wider uppercase mb-3">{BRAND.tagline}</div>
+              <h1 className="text-3xl md:text-5xl font-extrabold text-[#0F2233] leading-tight">
                 {BRAND.sub}
               </h1>
               <p className="mt-4 text-lg text-[#333] max-w-xl">
@@ -361,7 +361,7 @@ export default function Landing() {
             <div className="grid grid-cols-2 gap-4">
               {["Негазированные", "Газированные", "Сиропы", "Молочные"].map((t, i) => (
                 <div key={i} className="rounded-2xl p-4 border border-black/5 bg-white/60 backdrop-blur-xl shadow-sm">
-                  <div className="text-[#1B365D] font-semibold mb-1">{t}</div>
+                  <div className="text-[#0F2233] font-semibold mb-1">{t}</div>
                   <div className="text-sm text-[#6C757D]">Линии для {t.toLowerCase()} напитков</div>
                 </div>
               ))}
