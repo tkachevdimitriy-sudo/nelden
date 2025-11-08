@@ -16,6 +16,10 @@ import { toast } from "sonner";
 import { DeliveryTimeline } from "../components/interactive/DeliveryTimeline";
 import { ScrollProgress } from "../components/interactive/ScrollProgress";
 
+import { AIChatAssistant } from "../components/interactive/AIChatAssistant";
+import { EquipmentRecommender } from "../components/interactive/EquipmentRecommender";
+import { CVIdentify } from "../components/interactive/CVIdentify";
+
 export default function Landing() {
   const [origin, setOrigin] = React.useState("italy");
   const [region, setRegion] = React.useState("mow");
