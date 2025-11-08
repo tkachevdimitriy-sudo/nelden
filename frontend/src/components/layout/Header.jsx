@@ -1,0 +1,64 @@
+import React, { useState } from "react";
+import { Button } from "../../components/ui/button";
+import { Menu, Phone, Mail } from "lucide-react";
+
+export const Header = () => {
+  const [open, setOpen] = useState(false);
+  const nav = [
+    { href: "#equipment", label: "Оборудование" },
+    { href: "#service", label: "Сервис" },
+    { href: "#delivery", label: "Доставка" },
+    { href: "#about", label: "О компании" },
+    { href: "#contacts", label: "Контакты" },
+  ];
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-xl border-b border-black/5">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="#top" className="font-semibold tracking-tight text-[#1B365D] text-lg">
+          Официальный представитель
+        </a>
+        <nav className="hidden md:flex items-center gap-6">
+          {nav.map((n) => (
+            <a key={n.href} href={n.href} className="text-sm text-[#333] hover:text-[#1B365D] transition-colors">
+              {n.label}
+            </a>
+          ))}
+          <a href="#contacts">
+            <Button className="bg-[#C8102E] hover:bg-[#a90d25] text-white">Консультация</Button>
+          </a>
+        </nav>
+        <div className="md:hidden flex items-center gap-3">
+          <a href="tel:+7" className="text-[#1B365D]" aria-label="Позвонить">
+            <Phone size={18} />
+          </a>
+          <button onClick={() => setOpen((v) => !v)} aria-label="Меню">
+            <Menu />
+          </button>
+        </div>
+      </div>
+      {open && (
+        <div className="md:hidden border-t border-black/5 bg-white/90 backdrop-blur-xl">
+          <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-3">
+            {nav.map((n) => (
+              <a
+                key={n.href}
+                href={n.href}
+                onClick={() => setOpen(false)}
+                className="text-sm text-[#333]"
+              >
+                {n.label}
+              </a>
+            ))}
+            <a href="#contacts" onClick={() => setOpen(false)}>
+              <Button className="w-full bg-[#C8102E] hover:bg-[#a90d25] text-white">Консультация</Button>
+            </a>
+            <div className="flex items-center gap-3 text-sm text-[#6C757D]">
+              <Mail size={16} /> info@company.ru
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+};
