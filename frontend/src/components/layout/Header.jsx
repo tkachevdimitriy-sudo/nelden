@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Button } from "../../components/ui/button";
 import { Menu, Phone, ChevronDown } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../../components/ui/dropdown-menu";
@@ -23,11 +23,11 @@ export const Header = () => {
             <span className="hidden sm:inline text-xs" style={{ color: "var(--primary-navy)" }}>Официальный представитель в России</span>
           </a>
           <div className="hidden md:flex items-center gap-8 header-contacts">
-            <div className="contact-item"><span className="text-xs text-[#6C757D]">Москва:</span><a href="tel:+74951234567" className="text-sm inline-flex items-center gap-2 leading-none" style={{ color: "var(--primary-navy)" }}><Phone size={16} /> +7 (495) 123‑45‑67</a></div>
-            <div className="contact-item"><span className="text-xs text-[#6C757D]">Бесплатный:</span><a href="tel:+88001234567" className="text-sm inline-flex items-center gap-2 leading-none" style={{ color: "var(--primary-navy)" }}><Phone size={16} /> 8 (800) 123‑45‑67</a></div>
+            <div className="contact-item"><span className="text-xs #6C757D">Москва:</span><a href="tel:+74951234567" className="text-sm inline-flex items-center gap-2 leading-none" style={{ color: "var(--primary-navy)" }}><Phone size={16} /> +7 (495) 123‑45‑67</a></div>
+            <div className="contact-item"><span className="text-xs #6C757D">Бесплатный:</span><a href="tel:+88001234567" className="text-sm inline-flex items-center gap-2 leading-none" style={{ color: "var(--primary-navy)" }}><Phone size={16} /> 8 (800) 123‑45‑67</a></div>
             <a href="#contacts" className="contact-cta"><Button className="h-8 px-3 leading-none text-white" style={{ backgroundColor: "var(--primary-navy)" }}>Заказать звонок</Button></a>
           </div>
-          <div className="md:hidden flex items-center gap-3"><a href="tel:+74951234567" className="text-[#1E3A5C]" aria-label="Позвонить"><Phone size={18} /></a><button onClick={() => setOpen((v) => !v)} aria-label="Меню"><Menu /></button></div>
+          <div className="md:hidden flex items-center gap-3"><a href="tel:+74951234567" className="text-[#1E6F5C]" aria-label="Позвонить"><Phone size={18} /></a><button onClick={() => setOpen((v) => !v)} aria-label="Меню"><Menu /></button></div>
         </div>
       </div>
 
