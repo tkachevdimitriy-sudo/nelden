@@ -18,28 +18,31 @@ export const EquipmentCarousel = () => {
         <Swiper
           modules={[Autoplay, Pagination]}
           spaceBetween={16}
-          slidesPerView={1.1}
+          slidesPerView={1.05}
           breakpoints={{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 4 } }}
           autoplay={{ delay: 3000, disableOnInteraction: true, pauseOnMouseEnter: true }}
           loop
           pagination={{ clickable: true }}
+          style={{ paddingBottom: 24 }}
         >
           {EQUIPMENT_CATEGORIES.map((c) => (
-            <SwiperSlide key={c.key}>
-              <Card className="overflow-hidden group border-black/10 h-full">
+            <SwiperSlide key={c.key} style={{ height: "100%" }}>
+              <Card className="h-full flex flex-col overflow-hidden group border-black/10">
                 <div className="aspect-[4/3] overflow-hidden">
                   <img loading="lazy" src={c.img} alt={c.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
-                <CardHeader>
+                <CardHeader className="pb-2">
                   <CardTitle className="text-base text-[#0F2233]">{c.title}</CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-[#333] leading-6 mb-3">{c.desc}</p>
-                  <a href="#contacts">
-                    <Button variant="outline" className="border-[#0F2233] text-[#0F2233] hover:bg-[#0F2233] hover:text-white">
-                      Запросить предложение
-                    </Button>
-                  </a>
+                <CardContent className="flex-1 flex flex-col">
+                  <p className="text-sm text-[#333] leading-6 mb-3 min-h-[48px]">{c.desc}</p>
+                  <div className="mt-auto pt-1">
+                    <a href="#contacts">
+                      <Button variant="outline" className="w-full border-[#0F2233] text-[#0F2233] hover:bg-[#0F2233] hover:text-white">
+                        Запросить предложение
+                      </Button>
+                    </a>
+                  </div>
                 </CardContent>
               </Card>
             </SwiperSlide>
