@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button } from "../../components/ui/button";
 import { Menu, Phone, Mail } from "lucide-react";
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const nav = [
     { href: "#equipment", label: "Оборудование" },
     { href: "#service", label: "Сервис" },
@@ -12,8 +13,20 @@ export const Header = () => {
     { href: "#contacts", label: "Контакты" },
   ];
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-xl border-b border-black/10">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 border-b ${scrolled ? "border-black/10" : "border-transparent"}`}
+      style={{
+        background: scrolled ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.4)",
+        backdropFilter: "blur(10px)",
+      }}
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <a href="#top" className="font-semibold tracking-tight text-[#0F2233] text-lg">
           Официальный представитель
@@ -38,7 +51,7 @@ export const Header = () => {
         </div>
       </div>
       {open && (
-        <div className="md:hidden border-t border-black/5 bg-white/90 backdrop-blur-xl">
+        <div className="md:hidden border-t border-black/10" style={{ background: "rgba(255,255,255,0.9)", backdropFilter: "blur(10px)" }}>
           <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-3">
             {nav.map((n) => (
               <a
