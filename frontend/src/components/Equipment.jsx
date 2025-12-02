@@ -83,19 +83,42 @@ export const Equipment = () => {
                 <div className="absolute inset-[2px] bg-white rounded-lg"></div>
                 
                 <div className="relative z-10">
-                  {/* Header with gradient */}
+                  {/* Header with background image and gradient overlay */}
                   <div 
-                    className="p-8 text-white text-center relative overflow-hidden transition-all duration-500 group-hover:scale-105"
+                    className="relative p-8 text-white text-center overflow-hidden transition-all duration-500 group-hover:scale-105"
                     style={{ 
-                      background: `linear-gradient(135deg, ${series.color} 0%, ${series.color}dd 100%)`
+                      minHeight: '200px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'center'
                     }}
                   >
+                    {/* Background Image */}
+                    <div 
+                      className="absolute inset-0 transition-transform duration-500 group-hover:scale-110"
+                      style={{
+                        backgroundImage: `url('${series.image}')`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center'
+                      }}
+                    ></div>
+                    
+                    {/* Gradient Overlay */}
+                    <div 
+                      className="absolute inset-0 transition-opacity duration-500"
+                      style={{ 
+                        background: `linear-gradient(135deg, ${series.color}ee 0%, ${series.color}cc 100%)`
+                      }}
+                    ></div>
+                    
+                    {/* Decorative elements */}
                     <div className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity">
                       <div className="absolute -top-12 -right-12 w-32 h-32 bg-white rounded-full"></div>
                       <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-white rounded-full"></div>
                     </div>
-                    <h3 className="text-4xl font-black mb-3 relative z-10 tracking-wider">{series.name}</h3>
-                    <p className="text-sm opacity-95 uppercase tracking-widest font-bold relative z-10">{series.subtitle}</p>
+                    
+                    <h3 className="text-4xl font-black mb-3 relative z-10 tracking-wider drop-shadow-lg">{series.name}</h3>
+                    <p className="text-sm opacity-95 uppercase tracking-widest font-bold relative z-10 drop-shadow-md">{series.subtitle}</p>
                   </div>
                   
                   <div className="p-8">
