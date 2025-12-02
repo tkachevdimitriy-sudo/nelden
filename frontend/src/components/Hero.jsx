@@ -59,67 +59,104 @@ export const Hero = () => {
   return (
     <section 
       id="home" 
-      className="relative min-h-screen flex items-center pt-20 overflow-hidden"
-      style={{
-        background: `linear-gradient(rgba(0, 0, 0, 0.7), rgba(42, 92, 92, 0.8)), url('https://images.unsplash.com/photo-1648142375707-03918153f53e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwYm90dGxpbmd8ZW58MHx8fHwxNzY0NjY0NTU1fDA&ixlib=rb-4.1.0&q=85')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundAttachment: 'fixed'
-      }}
+      className="hero-section relative min-h-screen flex items-center pt-20 overflow-hidden"
     >
+      {/* Background Image with Overlay */}
+      <div 
+        className="absolute inset-0 z-0"
+        style={{
+          backgroundImage: `url('https://images.unsplash.com/photo-1648142375707-03918153f53e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwYm90dGxpbmd8ZW58MHx8fHwxNzY0NjY0NTU1fDA&ixlib=rb-4.1.0&q=85')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundAttachment: 'fixed'
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-br from-[#1a2332]/95 via-[#2A5C5C]/90 to-[#1a2332]/95"></div>
+      </div>
+
+      {/* Decorative Elements */}
+      <div className="absolute inset-0 z-0 opacity-10">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-[#6FC0C0] rounded-full filter blur-3xl"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#3D8383] rounded-full filter blur-3xl"></div>
+      </div>
+
       <div className="container mx-auto px-4 py-20 text-center text-white relative z-10">
-        <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom duration-700">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-            Официальное представительство <span className="text-[#6FC0C0]">NELDEN</span> в России
-          </h1>
-          <p className="text-lg md:text-xl lg:text-2xl mb-10 text-gray-100 leading-relaxed max-w-3xl mx-auto">
-            Итальянские линии розлива напитков и технологическое оборудование. Полный спектр услуг: поставка, монтаж, сервисное обслуживание, обучение персонала
+        <div className="max-w-5xl mx-auto">
+          {/* Main Heading */}
+          <div className="mb-8 animate-in fade-in slide-in-from-bottom duration-700">
+            <div className="inline-block mb-4 px-6 py-2 bg-[#3D8383]/20 backdrop-blur-sm rounded-full border border-[#6FC0C0]/30">
+              <span className="text-[#6FC0C0] font-semibold text-sm uppercase tracking-wider">Italian Excellence in Russia</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-6 leading-tight">
+              <span className="block mb-2">Официальное представительство</span>
+              <span className="text-[#6FC0C0] block relative inline-block">
+                NELDEN
+                <span className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#6FC0C0] to-transparent"></span>
+              </span>
+              <span className="block mt-2">в России</span>
+            </h1>
+          </div>
+
+          <p className="text-xl md:text-2xl lg:text-3xl mb-12 text-gray-100 leading-relaxed max-w-4xl mx-auto font-light">
+            Итальянские линии розлива напитков и технологическое оборудование. <br className="hidden md:block" />
+            <span className="text-[#6FC0C0] font-medium">Полный спектр услуг премиум-класса</span>
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-20">
             <Button 
               size="lg"
               onClick={(e) => scrollToSection(e, '#contact')}
-              className="bg-[#3D8383] hover:bg-[#2A5C5C] text-white px-8 py-6 text-lg font-semibold shadow-2xl hover:shadow-[#3D8383]/50 transition-all hover:scale-105 uppercase tracking-wide"
+              className="hero-cta-primary bg-[#3D8383] hover:bg-[#2A5C5C] text-white px-10 py-7 text-lg font-bold shadow-2xl hover:shadow-[#3D8383]/50 transition-all hover:scale-105 uppercase tracking-wider border-2 border-[#6FC0C0]/30"
             >
-              Заказать консультацию
-              <ArrowRight className="ml-2 w-5 h-5" />
+              <span>Заказать консультацию</span>
+              <ArrowRight className="ml-3 w-6 h-6" />
             </Button>
             <Button 
               size="lg"
               variant="outline"
               onClick={(e) => scrollToSection(e, '#equipment')}
-              className="border-2 border-white text-white hover:bg-white hover:text-[#3D8383] px-8 py-6 text-lg font-semibold transition-all hover:scale-105 uppercase tracking-wide"
+              className="hero-cta-secondary border-2 border-[#6FC0C0] text-[#6FC0C0] hover:bg-[#6FC0C0] hover:text-[#1a2332] px-10 py-7 text-lg font-bold transition-all hover:scale-105 uppercase tracking-wider backdrop-blur-sm bg-white/5"
             >
               Смотреть оборудование
             </Button>
           </div>
         </div>
 
-        {/* Stats Section */}
+        {/* Stats Section with Enhanced Design */}
         <div 
           ref={statsRef}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mt-20 max-w-5xl mx-auto"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 max-w-6xl mx-auto"
         >
           {heroStats.map((stat, index) => (
             <div 
               key={index} 
-              className="text-center transform hover:scale-110 transition-transform duration-300"
+              className="stat-card relative group"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              <div className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#6FC0C0] mb-3">
-                {animatedStats[index]}{stat.suffix}
+              <div className="relative z-10 text-center transform transition-all duration-500 group-hover:scale-110">
+                <div className="text-5xl md:text-6xl lg:text-7xl font-black text-[#6FC0C0] mb-3 drop-shadow-2xl">
+                  {animatedStats[index]}{stat.suffix}
+                </div>
+                <div className="text-sm md:text-base text-gray-200 uppercase tracking-widest font-semibold">
+                  {stat.text}
+                </div>
               </div>
-              <div className="text-sm md:text-base text-gray-200 uppercase tracking-wider font-medium">
-                {stat.text}
-              </div>
+              {/* Glow effect */}
+              <div className="absolute inset-0 bg-[#3D8383]/10 rounded-xl backdrop-blur-sm border border-[#6FC0C0]/20 group-hover:border-[#6FC0C0]/50 transition-all"></div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Decorative elements */}
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent"></div>
+      {/* Bottom Gradient */}
+      <div className="absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-white via-white/50 to-transparent z-10"></div>
+      
+      {/* Animated scroll indicator */}
+      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+        <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+          <div className="w-1 h-3 bg-white/70 rounded-full mt-2 animate-pulse"></div>
+        </div>
+      </div>
     </section>
   );
 };
