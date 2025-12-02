@@ -19,7 +19,8 @@ export const equipmentSeries = [
       'Версии: механическая, электропневматическая, весовая',
       'Система захвата бутылок за горлышко (Neck Handling)'
     ],
-    color: '#3D8383'
+    color: '#3D8383',
+    image: 'https://images.unsplash.com/photo-1738918903155-0601cdc65818'
   },
   {
     id: 2,
@@ -32,7 +33,8 @@ export const equipmentSeries = [
       'Отдельная канализация газов декомпрессии',
       'Сертифицированные резервуары по нормам PED'
     ],
-    color: '#2A5C5C'
+    color: '#2A5C5C',
+    image: 'https://images.unsplash.com/photo-1717386255767-52643970d483'
   },
   {
     id: 3,
@@ -45,7 +47,8 @@ export const equipmentSeries = [
       'Изобарический электроволюметрический розлив',
       'Возможность горячего розлива'
     ],
-    color: '#5AA6A6'
+    color: '#5AA6A6',
+    image: 'https://images.unsplash.com/photo-1647427060118-4911c9821b82'
   }
 ];
 
